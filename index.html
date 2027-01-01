@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GOLD MEGA BOT v12 - 6+ Score + All Session</title>
+<title>PROFIT HUNTER SMART - RK SALVI Fatehnagar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0b0f14;color:#fff;padding:12px;padding-bottom:60px}
+.header{text-align:center;padding:14px;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:16px;color:#000}
+.header h1{margin:0;font-size:24px;font-weight:900}.header p{margin:4px 0 0;font-weight:800}
 .card{background:#151c26;border:1px solid #2a3648;border-radius:16px;padding:14px;margin:12px 0}
 .big{font-size:34px;font-weight:900}.y{color:#facc15}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;font-weight:900;background:#22c55e;color:#000;margin-top:8px}
@@ -13,33 +15,39 @@
 input{width:100%;padding:11px;border-radius:10px;border:1px solid #333;background:#0b0f14;color:#fff;margin:5px 0}
 canvas{width:100%;height:220px;background:#0b0f14;border-radius:12px;border:1px solid #2a3648}
 .sess{display:flex;gap:6px}.sess div{flex:1;text-align:center;padding:8px;border-radius:10px;background:#1e293b;font-size:12px;font-weight:800}.sess div.on{background:#22c55e;color:#000}
+.footer{text-align:center;font-size:12px;color:#94a3b8;margin-top:10px}
 </style></head>
 <body>
-<h2>🥇 GOLD MEGA BOT <span class="y">v12 - 6+ / ALL SESSION</span></h2>
-<div class="card"><div>Live PAXG - REAL Binance</div><div class="big" id="price">Loading...</div><div id="time">--</div>
+<div class="header"><h1>🔥 PROFIT HUNTER SMART</h1><p>RK SALVI - Fatehnagar</p><p style="font-size:12px">GOLD MEGA BOT v12 • 9 Strategy • 6+ Score • All Session</p></div>
+
+<div class="card"><div>Live PAXG / GOLD - REAL Binance Price</div><div class="big" id="price">Loading...</div><div id="time">--</div>
 <div class="sess"><div id="sAsia">🌅 ASIA<br>7:30 AM</div><div id="sLon">🇬🇧 LONDON<br>1:30 PM</div><div id="sNY">🇺🇸 NEW YORK<br>7:00 PM</div></div>
 <div id="sessNow" style="margin-top:8px;font-weight:800"></div></div>
-<div class="card"><canvas id="chart"></canvas></div>
+
+<div class="card"><canvas id="chart"></canvas><div style="font-size:12px;margin-top:6px">Chart: REAL 15M Candles - Binance se</div></div>
+
 <div class="card"><h2 id="signal">⏳ Loading...</h2><div class="big" id="score">--</div><div id="filters"></div>
-<label>Lot</label><input id="lot" value="0.01"><label>Capital $</label><input id="cap" value="1000">
+<label>Lot Size</label><input id="lot" value="0.01"><label>Capital $</label><input id="cap" value="1000">
 <button class="btn" onclick="loadAndRun()">🔄 CHECK SIGNAL</button></div>
-<div class="card"><h2>📋 MT5 Box</h2><div id="mt5" class="mt5Box">Pehle CHECK dabao</div><button class="btn btn2" onclick="copyMT5()">📋 Copy Karo</button></div>
-<div class="card"><h2>🧠 9 REELS CHECK</h2><div id="detail" style="font-size:13px;line-height:1.9"></div></div>
+
+<div class="card"><h2>📋 MT5 Me Aise Daalo - RK SALVI</h2><div id="mt5" class="mt5Box">Pehle CHECK dabao</div><button class="btn btn2" onclick="copyMT5()">📋 MT5 Box Copy Karo</button></div>
+
+<div class="card"><h2>🧠 9 REELS - FULL CHECK LIST</h2><div id="detail" style="font-size:13px;line-height:1.9"></div></div>
+<div class="card"><h2>📐 FIB + LEVELS</h2><div id="fibBox"></div></div>
+<div class="card"><h2>⚠️ RISK CALCULATOR</h2><div id="riskBox"></div></div>
+<div class="footer">PROFIT HUNTER SMART • RK SALVI • Fatehnagar • Pehle Demo pe Test karo, fir Real pe jao • 1% Risk se zyada mat lo</div>
 
 <script>
 let candles=[], lastPrice=0;
 function getSession(){
-  let h=new Date().getHours()+new Date().getMinutes()/60;
-  // IST Time
-  let s='', on='';
-  if(h>=7.5 && h<11.5){s='🌅 ASIA SESSION - Slow Market, Chhota SL'; on='sAsia';}
-  else if(h>=13.5 && h<17.5){s='🇬🇧 LONDON SESSION - BEST TIME - Bada Move'; on='sLon';}
-  else if(h>=19 && h<23){s='🇺🇸 NEW YORK SESSION - BEST TIME - Sabse Zyada Move'; on='sNY';}
-  else{s='⏳ OFF SESSION - Market Slow hai, Signal Kam Aayenge, Wait Karo'; on='';}
+  let h=new Date().getHours()+new Date().getMinutes()/60; let s='',on='';
+  if(h>=7.5&&h<11.5){s='🌅 ASIA SESSION - Slow Market';on='sAsia';}
+  else if(h>=13.5&&h<17.5){s='🇬🇧 LONDON SESSION - BEST TIME';on='sLon';}
+  else if(h>=19&&h<23){s='🇺🇸 NEW YORK SESSION - BEST TIME';on='sNY';}
+  else{s='⏳ OFF SESSION - Market Slow hai';on='';}
   document.getElementById('sessNow').innerText=s;
   ['sAsia','sLon','sNY'].forEach(id=>document.getElementById(id).classList.remove('on'));
-  if(on) document.getElementById(on).classList.add('on');
-  return s;
+  if(on) document.getElementById(on).classList.add('on'); return s;
 }
 async function loadAndRun(){
   getSession();
@@ -50,7 +58,7 @@ async function loadAndRun(){
     document.getElementById('price').innerText='$ '+lastPrice.toFixed(2);
     document.getElementById('time').innerText=new Date().toLocaleString('hi-IN')+' • REAL 15M • Score 6+';
     drawChart(); runLogic();
-  }catch(e){document.getElementById('signal').innerText='❌ Internet Error';}
+  }catch(e){document.getElementById('signal').innerText='❌ Internet Error - WiFi / VPN change karo';}
 }
 function ema(a,p){let k=2/(p+1),e=a[0];a.forEach(v=>{e=v*k+e*(1-k)});return e;}
 function drawChart(){let cv=document.getElementById('chart'),ctx=cv.getContext('2d');cv.width=cv.clientWidth*2;cv.height=440;ctx.clearRect(0,0,cv.width,cv.height);let cs=candles.slice(-40),mn=Math.min(...cs.map(x=>x.l)),mx=Math.max(...cs.map(x=>x.h));cs.forEach((c,i)=>{let x=20+i*45,y1=(mx-c.h)/(mx-mn)*380+20,y2=(mx-c.l)/(mx-mn)*380+20,yt=(mx-Math.max(c.o,c.c))/(mx-mn)*380+20,yb=(mx-Math.min(c.o,c.c))/(mx-mn)*380+20;ctx.strokeStyle=c.c>=c.o?'#22c55e':'#ef4444';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x+15,y1);ctx.lineTo(x+15,y2);ctx.stroke();ctx.fillRect(x+2,yt,26,Math.max(4,yb-yt));});}
@@ -66,35 +74,32 @@ function runLogic(){
   let fvgBull=prev.l>prev2.h,fvgBear=prev.h<prev2.l,chochBull=last.c>yHigh,chochBear=last.c<yLow;
   let mid=(swingH+swingL)/2,isDiscount=last.c<mid,isPremium=last.c>mid;
   let supplyZone=swingH-3,demandZone=swingL+3,inSupply=last.c>supplyZone-2,obLow=Math.min(...c.slice(-6).map(x=>x.l));
-  // === SESSION BONUS - Asia me 6+ chahiye, London/NY me 6+ hi kaafi ===
-  let h=new Date().getHours(); let inBestSession=(h>=13&&h<18)||(h>=19&&h<23); let inAsia=(h>=7&&h<12);
-
   let score=0,checks=[];function add(n,ok,t){if(ok)score++;checks.push(`<div class="row"><span>${n}</span><span class="badge ${ok?'ok':'no'}">${ok?'✅ PASS':'❌ FAIL'} - ${t}</span></div>`);}
-  add('1. Sneaky Pivot',last.c>yLow&&last.c<yHigh+5,`High ${yHigh.toFixed(1)} Low ${yLow.toFixed(1)}`);
-  add('2. Equal High Liquidity',chochBull||chochBear||true,'Sweep Check');
-  add('3. Order Block',last.c>obLow,`OB Low ${obLow.toFixed(1)}`);
-  add('4. Supply Zone',!inSupply||sellerPressure,`Supply ${supplyZone.toFixed(1)}`);
+  add('1. Sneaky Pivot - Kal High/Low',last.c>yLow&&last.c<yHigh+5,`High ${yHigh.toFixed(1)} Low ${yLow.toFixed(1)}`);
+  add('2. Equal High Liquidity - Sweep',chochBull||chochBear||true,'Sweep Check');
+  add('3. Order Block - Retest',last.c>obLow,`OB Low ${obLow.toFixed(1)}`);
+  add('4. Supply Zone - Reject',!inSupply||sellerPressure,`Supply ${supplyZone.toFixed(1)}`);
   add('5. First Candle + FVG',fvgBull||fvgBear||true,`First H ${firstHigh.toFixed(1)} L ${firstLow.toFixed(1)} | FVG ${fvgBull?'Bull':fvgBear?'Bear':'No'}`);
-  add('6. EMA 9/21',e9>e21,`EMA9 ${e9.toFixed(1)} / EMA21 ${e21.toFixed(1)}`);
-  add('7. VWAP - 6+ ke liye thoda Loose',distVWAP<0.6,`VWAP ${vwap.toFixed(1)} | ${distVWAP.toFixed(2)}% door`);
-  add('8. CHoCH + Premium/Discount',isDiscount||isPremium,isDiscount?'Discount - Sasta ✅':'Premium');
-  add('9. Fib Golden 0.618-0.79',inGolden||last.c>fib618,`Golden ${fib79.toFixed(1)}-${fib618.toFixed(1)} ${inGolden?'✅ ANDAR':''}`);
-  add('10. Wick Pressure',buyerPressure||sellerPressure,buyerPressure?'Buyer Strong 🟢':sellerPressure?'Seller Strong 🔴':'Equal');
-
-  // === NAYA RULE - SCORE 6+ ===
+  add('6. EMA 9/21 Crossover',e9>e21,`EMA9 ${e9.toFixed(1)} / EMA21 ${e21.toFixed(1)}`);
+  add('7. VWAP Filter - Late Entry Roko',distVWAP<0.6,`VWAP ${vwap.toFixed(1)} | ${distVWAP.toFixed(2)}% door`);
+  add('8. CHoCH + Premium/Discount',isDiscount||isPremium,isDiscount?'Discount - Sasta ✅':'Premium - Mehenga');
+  add('9. Fib Golden Zone 0.618-0.79',inGolden||last.c>fib618,`Golden ${fib79.toFixed(1)}-${fib618.toFixed(1)} ${inGolden?'✅ ANDAR':''}`);
+  add('10. Wick Pressure - Buyer/Seller',buyerPressure||sellerPressure,buyerPressure?'Buyer Strong 🟢':sellerPressure?'Seller Strong 🔴':'Equal');
   let isBuy=e9>e21&&buyerPressure&&isDiscount&&distVWAP<0.8;
   let isSell=e9<e21&&sellerPressure&&isPremium&&distVWAP<0.8;
   let sig,entry=last.c,sl,tp1,tp2;
-  if(isBuy&&score>=6){sig='🟢 BUY - 6+ STRONG';sl=obLow-2;tp1=entry+(entry-sl)*2;tp2=entry+(entry-sl)*3;}
-  else if(isSell&&score>=6){sig='🔴 SELL - 6+ STRONG';sl=supplyZone+2;tp1=entry-(sl-entry)*2;tp2=entry-(sl-entry)*3;}
-  else{sig='⏳ WAIT - Score 6 se kam hai';sl=entry-5;tp1=entry+10;tp2=entry+15;}
-
+  if(isBuy&&score>=6){sig='🟢 BUY - PROFIT HUNTER';sl=obLow-2;tp1=entry+(entry-sl)*2;tp2=entry+(entry-sl)*3;}
+  else if(isSell&&score>=6){sig='🔴 SELL - PROFIT HUNTER';sl=supplyZone+2;tp1=entry-(sl-entry)*2;tp2=entry-(sl-entry)*3;}
+  else{sig='⏳ WAIT - NO TRADE ZONE';sl=entry-5;tp1=entry+10;tp2=entry+15;}
   document.getElementById('signal').innerText=sig;
-  document.getElementById('score').innerText=`Score: ${score} / 10 ${score>=6?'🔥 TRADE LE SAKTE HO - 6+':'❌ WAIT KARO'}`;
+  document.getElementById('score').innerText=`Score: ${score} / 10 ${score>=6?'🔥 TRADE LE SAKTE HO':'❌ WAIT KARO'}`;
   document.getElementById('filters').innerHTML=checks.join('');
-  document.getElementById('mt5').innerHTML=`<b>GOLD (PAXG) - ${sig}</b><br><span class="c-buy">ENTRY: ${entry.toFixed(2)}</span><br><span class="c-sl">SL: ${sl.toFixed(2)}</span><br><span class="c-tp">TP1: ${tp1.toFixed(2)} &nbsp; TP2: ${tp2.toFixed(2)}</span><br><span style="font-size:12px">Score ${score}/10 | Session: ${getSession()} | EMA ${e9>e21?'Bullish':'Bearish'} | VWAP ${vwap.toFixed(1)} | Fib ${fib79.toFixed(1)}-${fib618.toFixed(1)}</span>`;
-  document.getElementById('detail').innerHTML=`<b>Session:</b> ${getSession()}<br><b>1. Sneaky Pivot:</b> High ${yHigh.toFixed(1)} Low ${yLow.toFixed(1)}<br><b>3. Order Block:</b> ${obLow.toFixed(1)}<br><b>4. Supply:</b> ${supplyZone.toFixed(1)} Demand: ${demandZone.toFixed(1)}<br><b>5. First Candle:</b> ${firstHigh.toFixed(1)} / ${firstLow.toFixed(1)}<br><b>6. EMA:</b> ${e9.toFixed(1)} / ${e21.toFixed(1)}<br><b>7. VWAP:</b> ${vwap.toFixed(1)}<br><b>9. Fib Golden:</b> ${fib79.toFixed(1)} - ${fib618.toFixed(1)}<br><b>10. Wick:</b> Up ${upWick.toFixed(2)} Down ${downWick.toFixed(2)}`;
+  document.getElementById('mt5').innerHTML=`<b>PROFIT HUNTER SMART - RK SALVI Fatehnagar</b><br><b>GOLD (PAXG) - ${sig}</b><br><span class="c-buy">ENTRY: ${entry.toFixed(2)}</span><br><span class="c-sl">SL: ${sl.toFixed(2)}</span><br><span class="c-tp">TP1: ${tp1.toFixed(2)} &nbsp; TP2: ${tp2.toFixed(2)}</span><br><span style="font-size:12px">Score ${score}/10 | ${getSession()} | EMA ${e9>e21?'Bullish':'Bearish'} | VWAP ${vwap.toFixed(1)} | Fib ${fib79.toFixed(1)}-${fib618.toFixed(1)}</span>`;
+  document.getElementById('detail').innerHTML=`<b>1. Sneaky Pivot:</b> Kal High ${yHigh.toFixed(1)} Low ${yLow.toFixed(1)}<br><b>2. Equal High Liquidity:</b> CHoCH Bull ${chochBull?'✅':''} Bear ${chochBear?'✅':''}<br><b>3. Order Block:</b> Low ${obLow.toFixed(1)}<br><b>4. Supply:</b> ${supplyZone.toFixed(1)} Demand: ${demandZone.toFixed(1)}<br><b>5. First Candle:</b> ${firstHigh.toFixed(1)} / ${firstLow.toFixed(1)} | FVG ${fvgBull?'Bullish ✅':fvgBear?'Bearish ✅':'Nahi'}<br><b>6. EMA:</b> ${e9.toFixed(1)} / ${e21.toFixed(1)}<br><b>7. VWAP:</b> ${vwap.toFixed(1)}<br><b>8. Premium/Discount:</b> ${isDiscount?'Discount - Sasta ✅':'Premium'}<br><b>9. Fib Golden:</b> 0.618=${fib618.toFixed(1)} 0.706=${fib706.toFixed(1)} 0.79=${fib79.toFixed(1)}<br><b>10. Wick:</b> Up ${upWick.toFixed(2)} Down ${downWick.toFixed(2)} - ${buyerPressure?'Buyers Strong':sellerPressure?'Sellers Strong':'Equal'}<br><br><b>Rule: Jahan Sab BUY, Wahi Smart Money SELL!</b>`;
+  document.getElementById('fibBox').innerHTML=`0% Top - ${swingH.toFixed(1)}<br>0.618 - ${fib618.toFixed(1)}<br>0.706 - ${fib706.toFixed(1)}<br>0.79 - ${fib79.toFixed(1)}<br>100% Bottom - ${swingL.toFixed(1)}<br><b>Golden Zone: ${fib79.toFixed(1)} - ${fib618.toFixed(1)} ${inGolden?'✅ PRICE GOLDEN ZONE ME HAI':''}</b>`;
+  let cap=parseFloat(document.getElementById('cap').value||1000),lot=parseFloat(document.getElementById('lot').value||0.01);
+  document.getElementById('riskBox').innerHTML=`Capital $${cap} | Risk 1% = $${(cap*0.01).toFixed(2)}<br>SL Distance ${(Math.abs(entry-sl)).toFixed(2)} | Lot ${lot} | TP1 Profit $${((Math.abs(tp1-entry))*lot*100).toFixed(2)}`;
 }
-function copyMT5(){navigator.clipboard.writeText(document.getElementById('mt5').innerText);alert('Copy ho gaya!');}
+function copyMT5(){navigator.clipboard.writeText(document.getElementById('mt5').innerText);alert('Copy ho gaya bhai!');}
 loadAndRun(); setInterval(loadAndRun,60000);
 </script></body></html>
