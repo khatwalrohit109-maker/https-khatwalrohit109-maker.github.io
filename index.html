@@ -18,9 +18,9 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 .log{background:#000;color:#ddd;border-radius:10px;padding:8px;font-size:12px;text-align:left;max-height:140px;overflow:auto;margin-top:8px}
 .tvwrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
 .tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
-.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:12px;margin-top:8px;text-align:left;font-size:16px;line-height:1.8;color:#fff}
+.mt5Box b{font-size:16px}
 .aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
-/* LIGHT MODE FIX - Kaali Patti Saaf Dikhe */
 body.light .tpPrev{background:#e8f5e9;border-color:#00a844;color:#111}
 body.light .aiBox{background:#f3e5f5;border-color:#8e24aa;color:#111}
 body.light .mt5Box{background:#e8eaf6;border-color:#3949ab;color:#111}
@@ -33,6 +33,12 @@ body.light .tpPrev b,body.light .aiBox b,body.light .mt5Box b{color:#111}
 .marketClosedBox{background:#d32f2f;color:#fff;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;display:none}
 .gapOk{color:#00e676;font-weight:bold}.gapBad{color:#ff5252;font-weight:bold}
 body.light .gapOk{color:#008000}
+.c-buy{color:#00e676;font-weight:900}
+.c-sl{color:#ff5252;font-weight:900}
+.c-tp{color:#42a5f5;font-weight:900}
+body.light .c-buy{color:#008000}
+body.light .c-sl{color:#d32f2f}
+body.light .c-tp{color:#1565c0}
 </style></head>
 <body>
 <div id="toast" class="toast"></div>
@@ -228,7 +234,8 @@ function calc(){
    const mTp2 = useDir==='BUY' ? mEntry+useSlDist*2 : mEntry-useSlDist*2;
    const mTp3 = useDir==='BUY' ? mEntry+useSlDist*3 : mEntry-useSlDist*3;
    lastMT5Levels={dir:useDir,entry:mEntry,sl:mSl,tp1:mTp1,tp2:mTp2,tp3:mTp3};
-   document.getElementById('mt5FinalText').innerHTML=`<b style="color:#00e676">${useDir} @ ${mEntry.toFixed(2)}</b> | SL: ${mSl.toFixed(2)} | <b style="color:#ffd700">TP1: ${mTp1.toFixed(2)} | TP2: ${mTp2.toFixed(2)} | TP3: ${mTp3.toFixed(2)}</b><br><span style="color:#aaa;font-size:12px">Ye wale Levels XM MT5 me lagao - PAXG wale nahi</span>`;
+   const buyColor = useDir==='BUY' ? 'c-buy' : 'c-sl';
+   document.getElementById('mt5FinalText').innerHTML=`<span class="${buyColor}">${useDir} @ ${mEntry.toFixed(2)}</span> | <span class="c-sl">SL: ${mSl.toFixed(2)}</span> | <span class="c-tp">TP1: ${mTp1.toFixed(2)} | TP2: ${mTp2.toFixed(2)} | TP3: ${mTp3.toFixed(2)}</span>`;
  } else {
    lastMT5Levels=null;
    document.getElementById('mt5FinalText').innerText='MT5 Price daalo, fir XM wale Exact TP/SL yaha banenge.';
