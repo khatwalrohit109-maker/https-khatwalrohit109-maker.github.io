@@ -18,6 +18,7 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 .log{background:#000;color:#ddd;border-radius:10px;padding:8px;font-size:12px;text-align:left;max-height:140px;overflow:auto;margin-top:8px}
 .tvwrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
 .tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
+.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
 .aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
 .confBar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:6px}.confFill{height:100%;background:linear-gradient(90deg,#ff9800,#00e676);transition:width .3s}
 .liveDot{display:inline-block;width:9px;height:9px;background:#00e676;border-radius:50%;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
@@ -56,7 +57,6 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 <div class="box">
 <div class="row" style="justify-content:space-between"><b>📈 Live Chart (5M - PAXG)</b><button class="sec" onclick="toggleChart()" id="chartBtn">Hide</button></div>
 <div class="tvwrap" id="tvWrap"><div id="tv_chart" style="height:100%"></div></div>
-<div class="small">Chart aur Price dono ab PAXG ke hai - Gap ka jhanjhat khatam</div>
 </div>
 <div class="box" id="mainSignalBox">
 <div id="sigBox" class="sig wait">WAIT - CHECKING...</div>
@@ -66,7 +66,8 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 <div class="small" id="reasonBox" style="margin-top:6px">Reason: --</div>
 <div class="grid2"><div class="pill">Rule Score<br><b id="scoreVal">--</b></div><div class="pill">Lock Left<br><b id="lockLeft">--</b></div></div>
 <div class="grid3"><div class="pill">Entry<br><b id="entryVal">--</b></div><div class="pill">SL (Adaptive)<br><b id="slVal">--</b></div><div class="pill">TP1/2/3<br><b id="tpVal">--</b></div></div>
-<div class="tpPrev" id="tpBox"><b>🎯 TP PREVIEW:</b><br><span id="tpPrevText">Loading...</span></div>
+<div class="tpPrev" id="tpBox"><b>🎯 TP PREVIEW (PAXG):</b><br><span id="tpPrevText">Loading...</span></div>
+<div class="mt5Box" id="mt5Box"><b>💙 MT5 FINAL LEVELS - XM ke liye (MT5 Price - TP / SL):</b><br><span id="mt5FinalText">MT5 Price daalo, fir XM wale Exact TP/SL yaha banenge.</span><br><button onclick="copyMT5()" style="margin-top:8px">📋 MT5 Levels Copy</button></div>
 <div class="box" style="margin:10px 0 0;background:var(--card2)"><b>💰 P/L Calculator (Lot: <span id="lotShow">0.01</span>)</b>
 <div class="grid4" style="margin-top:6px"><div class="pill" style="background:var(--card)">TP1<br><b id="plTp1" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">TP2<br><b id="plTp2" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">TP3<br><b id="plTp3" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">SL<br><b id="plSl" style="color:#ff5252">--</b></div></div></div>
 <div class="small" id="indLine" style="margin-top:8px">EMA: -- | RSI: -- | ATR: --</div>
@@ -106,7 +107,7 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 <script>
 const STORAGE_KEY='rk_ph_smart_final';
 const defaultState={theme:'dark',lang:'hi',voice:true,chartOpen:true,mt5Price:'',adjust:16.0,lot:0.01,cap:40,mode:'NORMAL',wa:'91',newsFilter:true,aiLearn:true,lastUpdate:0,candles:[],locked:null,history:[],livePrice:0};
-let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;
+let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;let lastMT5Levels=null;
 function showToast(msg,type='info'){const el=document.getElementById('toast');el.className='toast '+type;el.innerText=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none'},2800)}
 function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return structuredClone(defaultState);return {...structuredClone(defaultState),...JSON.parse(r)}}catch(e){return structuredClone(defaultState)}}
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
@@ -114,6 +115,7 @@ function syncInputs(){document.body.classList.toggle('light',state.theme==='ligh
 function saveCfg(){state.mt5Price=mt5Inp.value.trim();state.adjust=parseFloat(adjInp.value)||16;state.lot=Math.max(0.01,parseFloat(lotInp.value)||0.01);state.cap=Math.max(10,parseFloat(capInp.value)||40);state.mode=modeInp.value;state.wa=waInp.value.trim()||'91';state.newsFilter=newsFilter.checked;state.aiLearn=aiLearn.checked;saveState();syncInputs();calc()}
 function autoOffset(){const mt5=parseFloat(state.mt5Price);if(!mt5||!state.livePrice)return showToast('Pehle Live Price aane do','err');state.adjust=Number((mt5-state.livePrice).toFixed(2));saveState();syncInputs();calc();showToast('Adjust Fix: '+state.adjust,'ok')}
 function toggleVoice(){state.voice=!state.voice;saveState();syncInputs()}function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';saveState();syncInputs()}function toggleLang(){state.lang=state.lang==='hi'?'en':'hi';saveState();syncInputs();calc()}function toggleChart(){state.chartOpen=!state.chartOpen;saveState();syncInputs()}function clearLock(){state.locked=null;saveState();calc();showToast('Lock cleared','info')}
+function copyMT5(){if(!lastMT5Levels)return showToast('Pehle MT5 Price daalo','err');const t=`MT5 FINAL - ${lastMT5Levels.dir} @ ${lastMT5Levels.entry.toFixed(2)} SL ${lastMT5Levels.sl.toFixed(2)} TP1 ${lastMT5Levels.tp1.toFixed(2)} TP2 ${lastMT5Levels.tp2.toFixed(2)} TP3 ${lastMT5Levels.tp3.toFixed(2)} - RK SALVI`;navigator.clipboard?.writeText(t);showToast('MT5 Levels Copied','ok')}
 function checkMarketClosed(){
   const day=new Date().getDay();
   if(day===6)return 'Saturday - Weekend Band Hai';
@@ -211,6 +213,21 @@ function calc(){
  const sigBox=document.getElementById('sigBox');const pDir=candidateDir;const pSl=pDir==='BUY'?last-slDist:last+slDist;const pTp1=pDir==='BUY'?last+slDist*1.2:last-slDist*1.2;const pTp2=pDir==='BUY'?last+slDist*2:last-slDist*2;const pTp3=pDir==='BUY'?last+slDist*3:last-slDist*3;
  if(state.locked){const l=state.locked;const lockedSure=l.score>=80;sigBox.className='sig '+(l.dir==='BUY'?'buy':'sell');sigBox.innerText=`🔒 LOCKED ${l.dir} (${l.score}%) ${lockedSure?'🔥':''}`;document.getElementById('lockLeft').innerText=Math.max(0,Math.ceil((l.until-now)/1000))+'s';document.getElementById('entryVal').innerText=l.entry.toFixed(2);document.getElementById('slVal').innerText=l.sl.toFixed(2);document.getElementById('tpVal').innerText=`${l.tp1.toFixed(1)}/${l.tp2.toFixed(1)}/${l.tp3.toFixed(1)}`;const gap=Math.abs(last-l.entry);document.getElementById('gapWarn').style.display=gap>2.5?'block':'none';reason=`Locked | Gap ${gap.toFixed(2)}$`;document.getElementById('tpPrevText').innerHTML=`<b style="color:#00e676">FINAL - ${l.dir}</b> | Entry: ${l.entry.toFixed(2)} | SL: ${l.sl.toFixed(2)} | <b style="color:#ffd700">TP1: ${l.tp1.toFixed(2)} | TP2: ${l.tp2.toFixed(2)} | TP3: ${l.tp3.toFixed(2)}</b>`}
  else{sigBox.className='sig wait';sigBox.innerText='WAIT - ANALYSING...';document.getElementById('lockLeft').innerText='--';document.getElementById('entryVal').innerText=last.toFixed(2)+' (Preview)';document.getElementById('slVal').innerText=pSl.toFixed(2);document.getElementById('tpVal').innerText=`${pTp1.toFixed(1)}/${pTp2.toFixed(1)}/${pTp3.toFixed(1)}`;document.getElementById('gapWarn').style.display='none';document.getElementById('tpPrevText').innerHTML=`<b>${pDir} - Preview</b> | Entry: ${last.toFixed(2)} | SL: ${pSl.toFixed(2)} | TP1: ${pTp1.toFixed(2)} | TP2: ${pTp2.toFixed(2)} | TP3: ${pTp3.toFixed(2)}`}
+ // MT5 FINAL LEVELS - MT5 Price se TP/SL banao, XM ke liye Exact
+ if(mt5P){
+   const useDir = state.locked ? state.locked.dir : pDir;
+   const useSlDist = state.locked ? state.locked.slDist : slDist;
+   const mEntry = mt5P;
+   const mSl = useDir==='BUY' ? mEntry-useSlDist : mEntry+useSlDist;
+   const mTp1 = useDir==='BUY' ? mEntry+useSlDist*1.2 : mEntry-useSlDist*1.2;
+   const mTp2 = useDir==='BUY' ? mEntry+useSlDist*2 : mEntry-useSlDist*2;
+   const mTp3 = useDir==='BUY' ? mEntry+useSlDist*3 : mEntry-useSlDist*3;
+   lastMT5Levels={dir:useDir,entry:mEntry,sl:mSl,tp1:mTp1,tp2:mTp2,tp3:mTp3};
+   document.getElementById('mt5FinalText').innerHTML=`<b style="color:#00e676">${useDir} @ ${mEntry.toFixed(2)}</b> | SL: ${mSl.toFixed(2)} | <b style="color:#ffd700">TP1: ${mTp1.toFixed(2)} | TP2: ${mTp2.toFixed(2)} | TP3: ${mTp3.toFixed(2)}</b><br><span style="color:#aaa;font-size:12px">Ye wale Levels XM MT5 me lagao - PAXG wale nahi</span>`;
+ } else {
+   lastMT5Levels=null;
+   document.getElementById('mt5FinalText').innerText='MT5 Price daalo, fir XM wale Exact TP/SL yaha banenge.';
+ }
  document.getElementById('reasonBox').innerText='Reason: '+reason;document.getElementById('scoreVal').innerText=score+' (Rule)';
  document.getElementById('indLine').innerText=`EMA 9/21: ${e9.toFixed(1)}/${e21.toFixed(1)} | RSI: ${rsi} | ATR: ${atr.toFixed(2)} (x${atrMult}) | S/R: ${s1.toFixed(1)}/${r1.toFixed(1)}`;
  document.getElementById('smcLine').innerText=`SMC: ${last>r1?'BOS UP':last<s1?'BOS DOWN':'Range'} | Adaptive SL: ${slDist.toFixed(1)}$`;saveState();
