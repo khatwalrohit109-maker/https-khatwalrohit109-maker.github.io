@@ -17,9 +17,14 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 .toast.ok{background:#00a844}.toast.err{background:#d32f2f}.toast.info{background:#263238;border:1px solid var(--gold)}
 .log{background:#000;color:#ddd;border-radius:10px;padding:8px;font-size:12px;text-align:left;max-height:140px;overflow:auto;margin-top:8px}
 .tvwrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
-.tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
-.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
-.aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px}
+.tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+/* LIGHT MODE FIX - Kaali Patti Saaf Dikhe */
+body.light .tpPrev{background:#e8f5e9;border-color:#00a844;color:#111}
+body.light .aiBox{background:#f3e5f5;border-color:#8e24aa;color:#111}
+body.light .mt5Box{background:#e8eaf6;border-color:#3949ab;color:#111}
+body.light .tpPrev b,body.light .aiBox b,body.light .mt5Box b{color:#111}
 .confBar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:6px}.confFill{height:100%;background:linear-gradient(90deg,#ff9800,#00e676);transition:width .3s}
 .liveDot{display:inline-block;width:9px;height:9px;background:#00e676;border-radius:50%;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 .sureShot{border:3px solid #ffd700 !important;background:linear-gradient(135deg,#3a2a00,#0d2a16) !important;animation:glow 1s infinite;box-shadow:0 0 25px #ffd700}
@@ -27,6 +32,7 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 .sureBadge{background:#ffd700;color:#000;padding:6px 12px;border-radius:999px;font-weight:bold;font-size:14px;display:inline-block;animation:blink 0.8s infinite}
 .marketClosedBox{background:#d32f2f;color:#fff;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;display:none}
 .gapOk{color:#00e676;font-weight:bold}.gapBad{color:#ff5252;font-weight:bold}
+body.light .gapOk{color:#008000}
 </style></head>
 <body>
 <div id="toast" class="toast"></div>
@@ -213,7 +219,6 @@ function calc(){
  const sigBox=document.getElementById('sigBox');const pDir=candidateDir;const pSl=pDir==='BUY'?last-slDist:last+slDist;const pTp1=pDir==='BUY'?last+slDist*1.2:last-slDist*1.2;const pTp2=pDir==='BUY'?last+slDist*2:last-slDist*2;const pTp3=pDir==='BUY'?last+slDist*3:last-slDist*3;
  if(state.locked){const l=state.locked;const lockedSure=l.score>=80;sigBox.className='sig '+(l.dir==='BUY'?'buy':'sell');sigBox.innerText=`🔒 LOCKED ${l.dir} (${l.score}%) ${lockedSure?'🔥':''}`;document.getElementById('lockLeft').innerText=Math.max(0,Math.ceil((l.until-now)/1000))+'s';document.getElementById('entryVal').innerText=l.entry.toFixed(2);document.getElementById('slVal').innerText=l.sl.toFixed(2);document.getElementById('tpVal').innerText=`${l.tp1.toFixed(1)}/${l.tp2.toFixed(1)}/${l.tp3.toFixed(1)}`;const gap=Math.abs(last-l.entry);document.getElementById('gapWarn').style.display=gap>2.5?'block':'none';reason=`Locked | Gap ${gap.toFixed(2)}$`;document.getElementById('tpPrevText').innerHTML=`<b style="color:#00e676">FINAL - ${l.dir}</b> | Entry: ${l.entry.toFixed(2)} | SL: ${l.sl.toFixed(2)} | <b style="color:#ffd700">TP1: ${l.tp1.toFixed(2)} | TP2: ${l.tp2.toFixed(2)} | TP3: ${l.tp3.toFixed(2)}</b>`}
  else{sigBox.className='sig wait';sigBox.innerText='WAIT - ANALYSING...';document.getElementById('lockLeft').innerText='--';document.getElementById('entryVal').innerText=last.toFixed(2)+' (Preview)';document.getElementById('slVal').innerText=pSl.toFixed(2);document.getElementById('tpVal').innerText=`${pTp1.toFixed(1)}/${pTp2.toFixed(1)}/${pTp3.toFixed(1)}`;document.getElementById('gapWarn').style.display='none';document.getElementById('tpPrevText').innerHTML=`<b>${pDir} - Preview</b> | Entry: ${last.toFixed(2)} | SL: ${pSl.toFixed(2)} | TP1: ${pTp1.toFixed(2)} | TP2: ${pTp2.toFixed(2)} | TP3: ${pTp3.toFixed(2)}`}
- // MT5 FINAL LEVELS - MT5 Price se TP/SL banao, XM ke liye Exact
  if(mt5P){
    const useDir = state.locked ? state.locked.dir : pDir;
    const useSlDist = state.locked ? state.locked.slDist : slDist;
