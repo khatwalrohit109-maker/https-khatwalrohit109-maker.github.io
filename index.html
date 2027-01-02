@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROFIT HUNTER SMART - RK SALVI</title>
-<script src="https://s3.tradingview.com/tv.js"></script>
 <style>
 :root{--bg:#050505;--card:rgba(28,28,30,.92);--card2:#1c1c1e;--txt:#fff;--sub:#a1a1aa;--gold:#ffd700;--gold2:#ffaa00;--border:rgba(255,215,0,.25)}
 body.light{--bg:#f0f0f5;--card:#fff;--card2:#f5f5f7;--txt:#111;--sub:#555;--gold:#b8860b;--gold2:#ff8c00;--border:#ddd}
@@ -16,7 +15,7 @@ input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:fl
 .warn{background:#ff9800;color:#000;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;display:none}.danger{background:#d32f2f;color:#fff;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;display:none}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:13px;color:#fff;display:none}.toast.ok{background:#00a844}.toast.err{background:#d32f2f}.toast.info{background:#263238;border:1px solid var(--gold)}
 .log{background:#000;color:#ddd;border-radius:12px;padding:8px;font-size:12px;text-align:left;max-height:220px;overflow:auto;margin-top:8px}
-.tvwrap{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
+.tvwrap{height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-top:8px;background:#000;position:relative}.tvwrap iframe{width:100%;height:100%;border:0;touch-action:pan-x pan-y}.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
 .tpPrev{background:linear-gradient(135deg,#0d2a16,#0a1f12);border:1px solid #00a844;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
 .mt5Box{background:linear-gradient(135deg,#1a237e,#0d1440);border:1px solid #3949ab;border-radius:14px;padding:12px;margin-top:8px;text-align:left;font-size:16px;line-height:1.8;color:#fff;box-shadow:0 6px 18px rgba(26,35,126,.4)}
 .aiBox{background:linear-gradient(135deg,#2a1052,#1a0f2e);border:1px solid #8e24aa;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
@@ -34,6 +33,8 @@ body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f
 .chartHead{text-align:center}.chartBtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.chartBtns button{flex:1;min-width:52px;padding:9px 4px}
 .orbBox{background:linear-gradient(135deg,#3a1a00,#1a0f00);border:1px solid #ff9800;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
 body.light .orbBox{background:#fff3e0;color:#111}
+.chartFallback{display:none;text-align:center;padding:20px;color:#fff}.chartFallback button{margin:5px}
+.chartStatus{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:999px;background:#333;color:#ffd700}
 </style></head><body>
 <div id="toast" class="toast"></div>
 <div class="wrap">
@@ -61,10 +62,11 @@ body.light .orbBox{background:#fff3e0;color:#111}
 <div class="small" id="liveTick" style="color:#00e676">Live Tick: --</div>
 </div>
 <div class="box">
-<div class="chartHead"><b>📈 Live Chart (TV XAUUSD)</b></div>
+<div class="chartHead"><b>📈 Live Chart (TradingView XAUUSD)</b> <span class="chartStatus" id="chartStatus">Loading...</span></div>
 <div class="chartBtns"><button class="sec" id="tf5Btn" onclick="setTF('5m')">5M</button><button class="sec" id="tf15Btn" onclick="setTF('15m')">15M</button><button class="sec" id="tf30Btn" onclick="setTF('30m')">30M</button><button class="sec" id="tf1hBtn" onclick="setTF('1h')">1H</button><button class="sec" onclick="toggleChart()" id="chartBtn">Hide</button><button class="sec" onclick="reloadChart()">🔄 Chart Reload</button></div>
 <div class="small" id="tfLine" style="margin-top:6px">TF: 5M Entry + 15M + 30M + 1H Bias</div>
-<div class="tvwrap" id="tvWrap"><div id="tv_chart" style="height:100%"></div></div>
+<div class="small" id="chartSymBadge" style="margin-top:4px;color:#ffd700;font-weight:bold">Chart: OANDA:XAUUSD</div>
+<div class="tvwrap" id="tvWrap"><iframe id="tvFrame" allowtransparency="true" scrolling="auto" allowfullscreen></iframe><div class="chartFallback" id="chartFallback">Chart Load nahi hua, Net Slow ya Block hai<br><button onclick="tryTVC()">📈 TVC:GOLD se Khol</button><button class="sec" onclick="backToOANDA()">⬅️ OANDA pe Wapas</button><button class="sec" onclick="reloadChart()">🔄 Dobara Khol</button><br><a href="https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD" target="_blank" style="color:#ffd700;font-size:13px">TradingView me Direct Khol</a></div></div>
 <div class="xauBox" id="xauBox">🏆 <b>XAUUSD Confirm:</b> <span id="xauText">Loading XAU...</span></div>
 <div class="orbBox" id="orbBox">🎯 <b>ORB + POC (London / NY Open Only):</b> <span id="orbText">Checking Session...</span></div>
 </div>
@@ -98,10 +100,10 @@ body.light .orbBox{background:#fff3e0;color:#111}
 <div class="log" id="histBox">No records yet.</div>
 <div class="row" style="flex-wrap:wrap;justify-content:center"><button onclick="exportJson()">Export JSON</button><button class="sec" onclick="exportCsv()">Export CSV</button><label class="sec" style="padding:10px;border-radius:10px;cursor:pointer">Import <input type="file" accept=".json,.csv" onchange="importFile(event)" style="display:none"></label><button class="sec" onclick="resetAll()">Reset</button></div>
 <div class="tvBox">
-<b style="font-size:18px;color:#ffd700">TV - $<span id="tvPrice">--</span></b>
-<div style="font-size:11px;color:#aaa" id="tvStatus">TV XAUUSD Live Price</div>
-<input id="tvInp" type="number" step="0.01" placeholder="TV Price yaha likh - Jaise 3600" onchange="saveTVPrice()" style="margin-top:6px">
-<div class="small">TV ka Price dekh ke yaha likh de</div>
+<b style="font-size:18px;color:#ffd700">TradingView - $<span id="tvPrice">--</span></b>
+<div style="font-size:11px;color:#aaa" id="tvStatus">TradingView XAUUSD Live Price</div>
+<input id="tvInp" type="number" step="0.01" placeholder="TradingView Price yaha likh - Jaise 3600" onchange="saveTVPrice()" style="margin-top:6px">
+<div class="small">TradingView ka Price dekh ke yaha likh de</div>
 </div>
 </div>
 <div class="box">
@@ -121,23 +123,43 @@ body.light .orbBox{background:#fff3e0;color:#111}
 </div>
 </div>
 <script>
-const STORAGE_KEY='rk_ph_smart_v24';
+const STORAGE_KEY='rk_ph_smart_v28';
 const defaultState={theme:'dark',lang:'hi',voice:true,chartOpen:true,mt5Price:'',adjust:16.0,lot:0.01,cap:40,mode:'NORMAL',acc:'USD',wa:'91',newsFilter:true,aiLearn:true,xauConfirm:true,lastUpdate:0,candles:[],candles15:[],candles30:[],candles1h:[],tf:'5m',locked:null,history:[],livePrice:0,xauPrice:0,xauPrev:0};
-let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;let lastMT5Levels=null;let tvWidget=null;let lastSlDist=8;let isLocking=false;let tvRetry=0;let tvSymbol='OANDA:XAUUSD';let tvTimer=null;let tvTriedFallback=false;
+let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;let lastMT5Levels=null;let lastSlDist=8;let isLocking=false;let tvTimer=null;let tvSymbol='OANDA:XAUUSD';
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function getManualTV(){let s=localStorage.getItem('rk_tv_price');return s?parseFloat(s):0;}
 function showToast(msg,type='info'){const el=document.getElementById('toast');el.className='toast '+type;el.innerText=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none'},2800)}
 function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return structuredClone(defaultState);return {...structuredClone(defaultState),...JSON.parse(r)}}catch(e){return structuredClone(defaultState)}}
 function saveState(){try{const slim={...state};delete slim.candles;delete slim.candles15;delete slim.candles30;delete slim.candles1h;localStorage.setItem(STORAGE_KEY,JSON.stringify(slim))}catch(e){}}
-function saveTVPrice(){let v=parseFloat(document.getElementById('tvInp').value);if(v){localStorage.setItem('rk_tv_price',v);updateTVBox();showToast('TV Price Save: '+v,'ok');}}
-function updateTVBox(){let priceEl=document.getElementById('tvPrice');let st=document.getElementById('tvStatus');if(!priceEl)return;let day=new Date().getDay();if(day===6||day===0){priceEl.textContent='Market Closed';if(st)st.textContent='TV - Weekend Band Hai';return;}let p=state.xauPrice>0?state.xauPrice:getManualTV();if(p>0){priceEl.textContent=p.toFixed(2);if(st)st.textContent=(state.xauPrice>0?'TV XAUUSD Live Price':'Manual TV Fallback - Haath se likha');}else{priceEl.textContent='--';}}
+function saveTVPrice(){let v=parseFloat(document.getElementById('tvInp').value);if(v){localStorage.setItem('rk_tv_price',v);updateTVBox();showToast('TradingView Price Save: '+v,'ok');}}
+function updateTVBox(){let priceEl=document.getElementById('tvPrice');let st=document.getElementById('tvStatus');if(!priceEl)return;let day=new Date().getDay();if(day===6||day===0){priceEl.textContent='Market Closed';if(st)st.textContent='TradingView - Weekend Band Hai';return;}let p=state.xauPrice>0?state.xauPrice:getManualTV();if(p>0){priceEl.textContent=p.toFixed(2);if(st)st.textContent=(state.xauPrice>0?'TradingView XAUUSD Live Price':'Manual TradingView Fallback - Haath se likha');}else{priceEl.textContent='--';}}
+function setChartStatus(txt,color){let el=document.getElementById('chartStatus');if(!el)return;el.innerText=txt;el.style.color=color||'#ffd700';el.style.background='#333';}
 function syncInputs(){document.body.classList.toggle('light',state.theme==='light');document.getElementById('voiceBtn').innerText=state.voice?'🔊 Voice: ON':'🔇 Voice: OFF';document.getElementById('themeBtn').innerText=state.theme==='light'?'🌙 Dark':'☀️ Light';document.getElementById('langBtn').innerText=state.lang==='hi'?'EN':'HI';document.getElementById('tvWrap').style.display=state.chartOpen?'block':'none';document.getElementById('chartBtn').innerText=state.chartOpen?'Hide':'Show';document.getElementById('mt5Inp').value=state.mt5Price;document.getElementById('adjInp').value=state.adjust;document.getElementById('lotInp').value=state.lot;document.getElementById('capInp').value=state.cap;document.getElementById('modeInp').value=state.mode;document.getElementById('accInp').value=state.acc||'USD';document.getElementById('waInp').value=state.wa;document.getElementById('newsFilter').checked=state.newsFilter;document.getElementById('aiLearn').checked=state.aiLearn;document.getElementById('xauConfirm').checked=state.xauConfirm;document.getElementById('lotShow').innerText=state.lot;document.getElementById('accShow').innerText=state.acc||'USD';document.getElementById('metaLine').innerText=`Adjust: ${state.adjust} | TF: 5M + 15M + 30M + 1H`;['5m','15m','30m','1h'].forEach(tf=>{let b=document.getElementById('tf'+tf+'Btn');if(b)b.className=state.tf===tf?'sec tfOn':'sec';});document.getElementById('tfLine').innerText=`TF: ${state.tf.toUpperCase()} Chart | Signal: 5M Entry + 15M + 30M + 1H Bias`;let tv=document.getElementById('tvInp');if(tv&&!tv.value){let s=localStorage.getItem('rk_tv_price');if(s)tv.value=s;}updateTVBox();}
 function saveCfg(){state.mt5Price=document.getElementById('mt5Inp').value.trim();state.adjust=parseFloat(document.getElementById('adjInp').value)||16;state.lot=Math.max(0.01,parseFloat(document.getElementById('lotInp').value)||0.01);state.cap=Math.max(10,parseFloat(document.getElementById('capInp').value)||40);state.mode=document.getElementById('modeInp').value;state.acc=document.getElementById('accInp').value;state.wa=document.getElementById('waInp').value.trim()||'91';state.newsFilter=document.getElementById('newsFilter').checked;state.aiLearn=document.getElementById('aiLearn').checked;state.xauConfirm=document.getElementById('xauConfirm').checked;saveState();syncInputs();calc();updateMT5PreviewOnly();}
 function autoOffset(){const mt5=parseFloat(state.mt5Price);if(!mt5||!state.livePrice)return showToast('Pehle Live Price aane do','err');state.adjust=Number((mt5-state.livePrice).toFixed(2));saveState();syncInputs();calc();showToast('Adjust Fix: '+state.adjust,'ok')}
 function toggleVoice(){state.voice=!state.voice;saveState();syncInputs()}function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';saveState();syncInputs();loadTV()}function toggleLang(){state.lang=state.lang==='hi'?'en':'hi';saveState();syncInputs();calc()}function toggleChart(){state.chartOpen=!state.chartOpen;saveState();syncInputs()}
 function setTF(tf){state.tf=tf;saveState();syncInputs();loadTV();calc();showToast('TF: '+tf.toUpperCase(),'info')}
-function reloadChart(){tvRetry=0;tvSymbol='OANDA:XAUUSD';tvTriedFallback=false;if(tvTimer)clearTimeout(tvTimer);loadTV();showToast('Chart Reload...','info')}
-function loadTV(){try{if(tvTimer)clearTimeout(tvTimer);document.getElementById('tv_chart').innerHTML='';var TVW=window['Trad'+'ingView'];if(!TVW){if(tvRetry<5){tvRetry++;tvTimer=setTimeout(loadTV,1500);return;}document.getElementById('tv_chart').innerHTML='<div style="color:#fff;padding:40px">Chart Load nahi hua<br><button onclick="reloadChart()" style="margin-top:10px;padding:10px 20px;background:#ffd700;border:0;border-radius:10px;font-weight:bold">🔄 Dobara Khol</button></div>';return;}tvRetry=0;var iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';let chartReady=false;tvWidget=new TVW.widget({container_id:'tv_chart',symbol:tvSymbol,interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true,onChartReady:function(){chartReady=true;if(tvTimer)clearTimeout(tvTimer);}});tvTimer=setTimeout(()=>{if(!chartReady){if(!tvTriedFallback&&tvSymbol==='OANDA:XAUUSD'){tvTriedFallback=true;tvSymbol='TVC:GOLD';loadTV();}else{tvSymbol='OANDA:XAUUSD';tvTriedFallback=false;document.getElementById('tv_chart').innerHTML='<div style="color:#fff;padding:30px">Net Slow hai, Chart nahi khula<br><button onclick="reloadChart()" style="margin-top:10px;padding:10px 20px;background:#ffd700;border:0;border-radius:10px;font-weight:bold">🔄 Dobara Khol</button></div>';}}},12000);}catch(e){if(tvRetry<5){tvRetry++;tvTimer=setTimeout(loadTV,1500);}}}
+function reloadChart(){tvSymbol='OANDA:XAUUSD';loadTV();showToast('Chart Reload - OANDA...','info')}
+function tryTVC(){tvSymbol='TVC:GOLD';loadTV();showToast('TVC:GOLD se khol rahe hai...','info')}
+function backToOANDA(){tvSymbol='OANDA:XAUUSD';loadTV();showToast('Wapas OANDA pe...','info')}
+function loadTV(){
+  try{
+    if(tvTimer) clearTimeout(tvTimer);
+    let f=document.getElementById('tvFrame'); if(!f) return;
+    let fb=document.getElementById('chartFallback'); if(fb) fb.style.display='none';
+    let badge=document.getElementById('chartSymBadge'); if(badge) badge.innerText='Chart: '+tvSymbol;
+    setChartStatus('Loading...','#ffd700');
+    f.style.display='block';
+    let iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';
+    let th=state.theme==='light'?'light':'dark';
+    let sym=tvSymbol==='TVC:GOLD'?'TVC%3AGOLD':'OANDA%3AXAUUSD';
+    let base='https://s.tradingview.com/widgetembed/?frameElementId=tradingview_123&hidesidetoolbar=1&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=[]&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1&locale=en&autosize=1';
+    f.onload=function(){ if(tvTimer) clearTimeout(tvTimer); let fb2=document.getElementById('chartFallback'); if(fb2) fb2.style.display='none'; setChartStatus('Loaded','#00e676'); };
+    f.onerror=function(){ setChartStatus('Blocked / Error','#ff5252'); };
+    f.src=base+'&symbol='+sym+'&interval='+iv+'&theme='+th+'&style=1';
+    tvTimer=setTimeout(()=>{ let fb2=document.getElementById('chartFallback'); if(fb2){ fb2.style.display='block'; } setChartStatus('Slow / Check Fallback','#ff9800'); },12000);
+  }catch(e){ setChartStatus('Error','#ff5252'); }
+}
 function clearLock(){state.locked=null;isLocking=false;saveState();calc();showToast('Lock cleared','info')}
 function copyMT5(){if(!lastMT5Levels)return showToast('Pehle MT5 Price daalo','err');const t=`MT5 FINAL LEVELS - ${lastMT5Levels.dir} @ ${lastMT5Levels.entry.toFixed(2)} SL ${lastMT5Levels.sl.toFixed(2)} TP1 ${lastMT5Levels.tp1.toFixed(2)} TP2 ${lastMT5Levels.tp2.toFixed(2)} TP3 ${lastMT5Levels.tp3.toFixed(2)} - RK SALVI`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast('MT5 Levels Copied','ok')).catch(()=>showToast('Copy Fail','err'))}else{showToast('Copy Fail','err')}}
 function isMT5Closed(){const day=new Date().getDay();return day===6||day===0;}
@@ -151,7 +173,7 @@ function wilderAtr(c,p=14){if(c.length<=p)return 6;let trs=[];for(let i=1;i<c.le
 async function fetchWithTimeout(url,ms=5000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});return r;}finally{clearTimeout(t);}}
 async function fetchJsonWithFallback(path){const urls=['https://data-api.binance.vision'+path,'https://api.binance.com'+path];for(const u of urls){try{const r=await fetchWithTimeout(u,5000);if(!r.ok) continue;const j=await r.json();if(j) return j;}catch(e){continue;}}throw new Error('Both APIs failed');}
 async function fetchLivePrice(){try{const j=await fetchJsonWithFallback('/api/v3/ticker/price?symbol=PAXGUSDT');if(j.price){const raw=parseFloat(j.price);const botPrice=raw+state.adjust;if(lastBotPrice===0 || Math.abs(botPrice-lastBotPrice)>=0.01){lastBotPrice=botPrice;priceFrozenSince=0;}else if(!priceFrozenSince){priceFrozenSince=Date.now();}state.livePrice=raw;state.lastUpdate=Date.now();document.getElementById('connBadge').innerText='LIVE • PAXG 24/7';document.getElementById('liveTick').innerText='Live Tick: '+new Date().toLocaleTimeString()+' - Proxy: '+raw.toFixed(2)+' | Adj: '+state.adjust+' = '+botPrice.toFixed(2);calc();}}catch(e){}}
-async function fetchXAU(){try{const r=await fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD',5000);const j=await r.json();const gold=j.items&&j.items[0]?parseFloat(j.items[0].curr):0;if(gold>0){const prev=state.xauPrice;state.xauPrev=prev;state.xauPrice=gold;let dir='NEUTRAL';if(prev>0){if(gold>prev+0.05)dir='BUY';else if(gold<prev-0.05)dir='SELL';else dir='NEUTRAL';}document.getElementById('xauText').innerText=`$${gold.toFixed(2)} | Prev: $${prev>0?prev.toFixed(2):'--'} | Bias: ${dir} | Diff: ${(state.livePrice? (state.livePrice+state.adjust)-gold:0).toFixed(2)}$`;updateTVBox();calc();}else{let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TV Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}}}catch(e){let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TV Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}else{document.getElementById('xauText').innerText='XAU Load Fail - TV Box me Price likh de';updateTVBox();}}}
+async function fetchXAU(){try{const r=await fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD',5000);const j=await r.json();const gold=j.items&&j.items[0]?parseFloat(j.items[0].curr):0;if(gold>0){const prev=state.xauPrice;state.xauPrev=prev;state.xauPrice=gold;let dir='NEUTRAL';if(prev>0){if(gold>prev+0.05)dir='BUY';else if(gold<prev-0.05)dir='SELL';else dir='NEUTRAL';}document.getElementById('xauText').innerText=`$${gold.toFixed(2)} | Prev: $${prev>0?prev.toFixed(2):'--'} | Bias: ${dir} | Diff: ${(state.livePrice? (state.livePrice+state.adjust)-gold:0).toFixed(2)}$`;updateTVBox();calc();}else{let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TradingView Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}}}catch(e){let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TradingView Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}else{document.getElementById('xauText').innerText='XAU Load Fail - TradingView Box me Price likh de';updateTVBox();}}}
 async function fetchOneKline(interval,key){try{const rows=await fetchJsonWithFallback('/api/v3/klines?symbol=PAXGUSDT&interval='+interval+'&limit=100');if(!Array.isArray(rows)||rows.length<30)return;const seen=new Set();const clean=[];for(const row of rows){const ts=Number(row[0]);if(seen.has(ts))continue;seen.add(ts);clean.push({t:ts,o:+row[1],h:+row[2],l:+row[3],c:+row[4],v:+row[5],closed:Date.now()>=Number(row[6])})}clean.sort((a,b)=>a.t-b.t);state[key]=clean;}catch(e){}}
 async function fetchCandles(){await Promise.all([fetchOneKline('5m','candles'),fetchOneKline('15m','candles15'),fetchOneKline('30m','candles30'),fetchOneKline('1h','candles1h')]);calc();}
 function getORBPOC(last,atr){
@@ -372,6 +394,6 @@ function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectUR
 function normalizeDir(d){const v=String(d||'').trim().toUpperCase();if(v==='BUY'||v==='LONG')return 'BUY';if(v==='SELL'||v==='SHORT')return 'SELL';return null;}
 function normalizeStatus(s){const v=String(s||'').trim().toUpperCase();if(['TP1','TP2','TP3','SL','PENDING'].includes(v))return v;return 'PENDING';}
 function importFile(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const txt=String(r.result||'').trim();let imported=[];let skipped=0;if(f.name.toLowerCase().endsWith('.json')){const d=JSON.parse(txt);if(!d||!Array.isArray(d.history))throw new Error('Invalid');for(const x of d.history){const dir=normalizeDir(x?.dir);if(!dir){skipped++;continue;}imported.push({id:Number(x.id)||(Date.now()+imported.length),barTime:Number(x.barTime)||0,date:String(x.date||todayKey()),time:String(x.time||''),dir,entry:Number(x.entry)||0,slDist:Number(x.slDist)||8,status:normalizeStatus(x.status),session:String(x.session||'')});}if(typeof d.adjust==='number'&&Number.isFinite(d.adjust)){state.adjust=d.adjust;}}else{const lines=txt.split(/\r?\n/).filter(Boolean);lines.slice(1).forEach((line,i)=>{const clean=parseCsvLine(line);const [date,time,dirRaw,entry,slDist,status,session]=clean;const dir=normalizeDir(dirRaw);if(!dir){skipped++;return;}imported.push({id:Date.now()+i,barTime:0,date:(date||'').trim()||todayKey(),time:(time||'').trim(),dir,entry:Number(entry)||0,slDist:Number(slDist)||8,status:normalizeStatus(status),session:(session||'').trim()});});}if(!imported.length)throw new Error('No valid BUY/SELL rows');state.history=imported.slice(0,50);saveState();syncInputs();calc();showToast(skipped?`Restored (${skipped} invalid rows skipped)`:'Restored','ok');}catch(e){showToast('Invalid backup file','err')}};r.readAsText(f);ev.target.value='';}
-function resetAll(){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem('rk_tv_price');localStorage.removeItem('rk_trade_note');state=structuredClone(defaultState);syncInputs();calc();showToast('Reset done - TV Price bhi clear','info')}
+function resetAll(){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem('rk_tv_price');localStorage.removeItem('rk_trade_note');state=structuredClone(defaultState);syncInputs();calc();showToast('Reset done - TradingView Price bhi clear','info')}
 syncInputs();loadTV();fetchCandles();fetchLivePrice();fetchXAU();setInterval(fetchLivePrice,1000);setInterval(fetchCandles,10000);setInterval(fetchXAU,15000);setInterval(calc,1000);
 </script></body></html>
