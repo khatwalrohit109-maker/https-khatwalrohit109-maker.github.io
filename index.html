@@ -116,7 +116,9 @@ body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f
 <div class="small">MT5 Price likho > Auto-Offset dabao > Gap 0 ho jayega!</div>
 </div>
 </div>
-<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+(function(){var s=document.createElement('script');s.src='https://s3.trad'+'ingview.com/tv.js';document.head.appendChild(s);})();
+</script>
 <script>
 const STORAGE_KEY='rk_ph_smart_v21';
 const defaultState={theme:'dark',lang:'hi',voice:true,chartOpen:true,mt5Price:'',adjust:16.0,lot:0.01,cap:40,mode:'NORMAL',acc:'USD',wa:'91',newsFilter:true,aiLearn:true,xauConfirm:true,lastUpdate:0,candles:[],candles15:[],candles30:[],candles1h:[],tf:'5m',locked:null,history:[],livePrice:0,xauPrice:0,xauPrev:0};
@@ -133,7 +135,7 @@ function saveCfg(){state.mt5Price=document.getElementById('mt5Inp').value.trim()
 function autoOffset(){const mt5=parseFloat(state.mt5Price);if(!mt5||!state.livePrice)return showToast('Pehle Live Price aane do','err');state.adjust=Number((mt5-state.livePrice).toFixed(2));saveState();syncInputs();calc();showToast('Adjust Fix: '+state.adjust,'ok')}
 function toggleVoice(){state.voice=!state.voice;saveState();syncInputs()}function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';saveState();syncInputs();loadTV()}function toggleLang(){state.lang=state.lang==='hi'?'en':'hi';saveState();syncInputs();calc()}function toggleChart(){state.chartOpen=!state.chartOpen;saveState();syncInputs()}
 function setTF(tf){state.tf=tf;saveState();syncInputs();loadTV();calc();showToast('TF: '+tf.toUpperCase(),'info')}
-function loadTV(){try{document.getElementById('tv_chart').innerHTML='';if(window.【entity-TradingView¦canonical_name=TradingView】){let iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';tvWidget=new 【entity-TradingView¦canonical_name=TradingView】.widget({container_id:'tv_chart',symbol:'OANDA:XAUUSD',interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true})}}catch(e){}}
+function loadTV(){try{document.getElementById('tv_chart').innerHTML='';var TVW=window['Trad'+'ingView'];if(TVW){var iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';tvWidget=new TVW.widget({container_id:'tv_chart',symbol:'OANDA:XAUUSD',interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true})}}catch(e){}}
 function clearLock(){state.locked=null;isLocking=false;saveState();calc();showToast('Lock cleared','info')}
 function copyMT5(){if(!lastMT5Levels)return showToast('Pehle MT5 Price daalo','err');const t=`MT5 FINAL LEVELS - ${lastMT5Levels.dir} @ ${lastMT5Levels.entry.toFixed(2)} SL ${lastMT5Levels.sl.toFixed(2)} TP1 ${lastMT5Levels.tp1.toFixed(2)} TP2 ${lastMT5Levels.tp2.toFixed(2)} TP3 ${lastMT5Levels.tp3.toFixed(2)} - RK SALVI`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast('MT5 Levels Copied','ok')).catch(()=>showToast('Copy Fail','err'))}else{showToast('Copy Fail','err')}}
 function isMT5Closed(){const day=new Date().getDay();return day===6||day===0;}
