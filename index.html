@@ -1,41 +1,44 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROFIT HUNTER SMART - RK SALVI</title>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <style>
-:root{--bg:#0a0a0a;--card:#171717;--card2:#222;--txt:#fff;--sub:#b5b5b5;--gold:#ffd700;--border:#333}
-body.light{--bg:#f5f5f5;--card:#fff;--card2:#f0f0f0;--txt:#111;--sub:#555;--gold:#b8860b;--border:#ddd}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;margin:0;padding:10px;text-align:center}
-.wrap{max-width:560px;margin:0 auto}.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
-.big{font-size:34px;font-weight:bold;color:var(--gold)}.sig{padding:14px;border-radius:12px;font-size:18px;font-weight:bold;color:#fff;margin-top:8px}
-.buy{background:#00a844}.sell{background:#e51c23}.wait{background:#ef8a00}.off{background:#555}
+:root{--bg:#050505;--card:rgba(28,28,30,.92);--card2:#1c1c1e;--txt:#fff;--sub:#a1a1aa;--gold:#ffd700;--gold2:#ffaa00;--border:rgba(255,215,0,.25)}
+body.light{--bg:#f0f0f5;--card:#fff;--card2:#f5f5f7;--txt:#111;--sub:#555;--gold:#b8860b;--gold2:#ff8c00;--border:#ddd}
+*{box-sizing:border-box}body{background:radial-gradient(600px 300px at 50% -10%,#2a2000 0%,var(--bg) 60%);color:var(--txt);font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:10px;text-align:center}
+.wrap{max-width:560px;margin:0 auto}.box{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));background-color:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.big{font-size:38px;font-weight:900;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.35);letter-spacing:.5px}.sig{padding:16px;border-radius:16px;font-size:18px;font-weight:900;color:#fff;margin-top:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.buy{background:linear-gradient(135deg,#00c853,#00a844)}.sell{background:linear-gradient(135deg,#ff1744,#d50000)}.wait{background:linear-gradient(135deg,#ff9800,#ef6c00)}.off{background:#555}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.pill{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px;font-size:13px}
-button,input,select{border-radius:10px;border:1px solid var(--border);padding:10px;font-size:14px}button{background:var(--gold);color:#000;font-weight:bold;cursor:pointer;margin:3px}button.sec{background:var(--card2);color:var(--txt)}button.tfOn{background:#00a844!important;color:#fff!important}
+.pill{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:9px;font-size:13px}
+button,input,select{border-radius:12px;border:1px solid var(--border);padding:11px;font-size:14px}button{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:800;cursor:pointer;margin:3px;box-shadow:0 4px 12px rgba(255,215,0,.25)}button.sec{background:var(--card2);color:var(--txt);box-shadow:none}button.tfOn{background:linear-gradient(135deg,#00c853,#00a844)!important;color:#fff!important}
 input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:flex;gap:8px;align-items:center;margin-top:8px}.small{font-size:12px;color:var(--sub)}
-.warn{background:#ff9800;color:#000;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px;display:none}.danger{background:#d32f2f;color:#fff;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px;display:none}
+.warn{background:#ff9800;color:#000;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;display:none}.danger{background:#d32f2f;color:#fff;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;display:none}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:13px;color:#fff;display:none}.toast.ok{background:#00a844}.toast.err{background:#d32f2f}.toast.info{background:#263238;border:1px solid var(--gold)}
-.log{background:#000;color:#ddd;border-radius:10px;padding:8px;font-size:12px;text-align:left;max-height:220px;overflow:auto;margin-top:8px}
-.tvwrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
-.tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
-.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:12px;margin-top:8px;text-align:left;font-size:16px;line-height:1.8;color:#fff}
-.aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
-.xauBox{background:#0d2a16;border:1px solid #00e676;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.log{background:#000;color:#ddd;border-radius:12px;padding:8px;font-size:12px;text-align:left;max-height:220px;overflow:auto;margin-top:8px}
+.tvwrap{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
+.tpPrev{background:linear-gradient(135deg,#0d2a16,#0a1f12);border:1px solid #00a844;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.mt5Box{background:linear-gradient(135deg,#1a237e,#0d1440);border:1px solid #3949ab;border-radius:14px;padding:12px;margin-top:8px;text-align:left;font-size:16px;line-height:1.8;color:#fff;box-shadow:0 6px 18px rgba(26,35,126,.4)}
+.aiBox{background:linear-gradient(135deg,#2a1052,#1a0f2e);border:1px solid #8e24aa;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.xauBox{background:linear-gradient(135deg,#0d2a16,#071a0d);border:1px solid #00e676;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
 body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f3e5f5;color:#111}body.light .mt5Box{background:#e8eaf6;color:#111}body.light .xauBox{background:#e8f5e9;color:#111}
-.confBar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:6px}.confFill{height:100%;background:linear-gradient(90deg,#ff9800,#00e676);transition:width .3s}
+.confBar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:6px}.confFill{height:100%;background:linear-gradient(90deg,#ff9800,#ffd700,#00e676);transition:width .3s}
 .liveDot{display:inline-block;width:9px;height:9px;background:#00e676;border-radius:50%;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 .sureShot{border:3px solid #ffd700!important;background:linear-gradient(135deg,#3a2a00,#0d2a16)!important;box-shadow:0 0 25px #ffd700}
-.sureBadge{background:#ffd700;color:#000;padding:6px 12px;border-radius:999px;font-weight:bold;font-size:14px;display:inline-block;animation:blink .8s infinite}
+.sureBadge{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;padding:6px 12px;border-radius:999px;font-weight:900;font-size:14px;display:inline-block;animation:blink .8s infinite}
 .marketClosedBox{background:#d32f2f;color:#fff;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;display:none}
 .gapOk{color:#00e676;font-weight:bold}.gapBad{color:#ff5252;font-weight:bold}
 .c-buy{color:#00e676;font-weight:900}.c-sl{color:#ff5252;font-weight:900}.c-tp{color:#42a5f5;font-weight:900}
 .histRow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 4px;border-bottom:1px solid #333}.histRow button{padding:5px 7px;font-size:11px;margin:1px}
-.tvBox{background:#000;border:2px solid #ffd700;border-radius:10px;padding:10px;margin-top:8px;text-align:center}
+.tvBox{background:#000;border:2px solid #ffd700;border-radius:14px;padding:10px;margin-top:8px;text-align:center;box-shadow:0 0 18px rgba(255,215,0,.25)}
 .chartHead{text-align:center}.chartBtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.chartBtns button{flex:1;min-width:52px;padding:9px 4px}
+.orbBox{background:linear-gradient(135deg,#3a1a00,#1a0f00);border:1px solid #ff9800;border-radius:12px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+body.light .orbBox{background:#fff3e0;color:#111}
 </style></head><body>
 <div id="toast" class="toast"></div>
 <div class="wrap">
-<h2 style="margin:6px 0">🔥 PROFIT HUNTER SMART 🧠</h2>
-<div style="font-weight:bold;color:var(--gold)">- RK SALVI - FATEHNAGAR -</div>
+<h2 style="margin:6px 0">🔥 PROFIT HUNTER <span style="background:linear-gradient(135deg,#ffd700,#ffaa00);-webkit-background-clip:text;-webkit-text-fill-color:transparent">SMART</span> 🧠</h2>
+<div style="font-weight:800;color:var(--gold);letter-spacing:2px;font-size:13px">- RK SALVI • FATEHNAGAR • PREMIUM -</div>
 <div class="row" style="justify-content:center;flex-wrap:wrap">
 <span class="badge"><span class="liveDot"></span> <span id="connBadge">Checking</span></span>
 <span class="badge" id="sessBadge">🌅 Session: --</span>
@@ -63,6 +66,7 @@ body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f
 <div class="small" id="tfLine" style="margin-top:6px">TF: 5M Entry + 15M + 30M + 1H Bias</div>
 <div class="tvwrap" id="tvWrap"><div id="tv_chart" style="height:100%"></div></div>
 <div class="xauBox" id="xauBox">🏆 <b>XAUUSD Confirm:</b> <span id="xauText">Loading XAU...</span></div>
+<div class="orbBox" id="orbBox">🎯 <b>ORB + POC (London / NY Open Only):</b> <span id="orbText">Checking Session...</span></div>
 </div>
 <div class="box" id="mainSignalBox">
 <div id="sigBox" class="sig wait">WAIT - CHECKING...</div>
@@ -117,9 +121,6 @@ body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f
 </div>
 </div>
 <script>
-(function(){var s=document.createElement('script');s.src='https://s3.trad'+'ingview.com/tv.js';s.onload=function(){setTimeout(function(){if(typeof loadTV==='function')loadTV();},500);};document.head.appendChild(s);})();
-</script>
-<script>
 const STORAGE_KEY='rk_ph_smart_v21';
 const defaultState={theme:'dark',lang:'hi',voice:true,chartOpen:true,mt5Price:'',adjust:16.0,lot:0.01,cap:40,mode:'NORMAL',acc:'USD',wa:'91',newsFilter:true,aiLearn:true,xauConfirm:true,lastUpdate:0,candles:[],candles15:[],candles30:[],candles1h:[],tf:'5m',locked:null,history:[],livePrice:0,xauPrice:0,xauPrev:0};
 let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;let lastMT5Levels=null;let tvWidget=null;let lastSlDist=8;let isLocking=false;
@@ -135,7 +136,7 @@ function saveCfg(){state.mt5Price=document.getElementById('mt5Inp').value.trim()
 function autoOffset(){const mt5=parseFloat(state.mt5Price);if(!mt5||!state.livePrice)return showToast('Pehle Live Price aane do','err');state.adjust=Number((mt5-state.livePrice).toFixed(2));saveState();syncInputs();calc();showToast('Adjust Fix: '+state.adjust,'ok')}
 function toggleVoice(){state.voice=!state.voice;saveState();syncInputs()}function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';saveState();syncInputs();loadTV()}function toggleLang(){state.lang=state.lang==='hi'?'en':'hi';saveState();syncInputs();calc()}function toggleChart(){state.chartOpen=!state.chartOpen;saveState();syncInputs()}
 function setTF(tf){state.tf=tf;saveState();syncInputs();loadTV();calc();showToast('TF: '+tf.toUpperCase(),'info')}
-function loadTV(){try{var TVW=window['Trad'+'ingView'];if(!TVW){setTimeout(loadTV,1000);return;}document.getElementById('tv_chart').innerHTML='';var iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';tvWidget=new TVW.widget({container_id:'tv_chart',symbol:'OANDA:XAUUSD',interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true});}catch(e){setTimeout(loadTV,1500);}}
+function loadTV(){try{document.getElementById('tv_chart').innerHTML='';var TVW=window['Trad'+'ingView'];if(!TVW)return;var iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';tvWidget=new TVW.widget({container_id:'tv_chart',symbol:'OANDA:XAUUSD',interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true});}catch(e){}}
 function clearLock(){state.locked=null;isLocking=false;saveState();calc();showToast('Lock cleared','info')}
 function copyMT5(){if(!lastMT5Levels)return showToast('Pehle MT5 Price daalo','err');const t=`MT5 FINAL LEVELS - ${lastMT5Levels.dir} @ ${lastMT5Levels.entry.toFixed(2)} SL ${lastMT5Levels.sl.toFixed(2)} TP1 ${lastMT5Levels.tp1.toFixed(2)} TP2 ${lastMT5Levels.tp2.toFixed(2)} TP3 ${lastMT5Levels.tp3.toFixed(2)} - RK SALVI`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast('MT5 Levels Copied','ok')).catch(()=>showToast('Copy Fail','err'))}else{showToast('Copy Fail','err')}}
 function isMT5Closed(){const day=new Date().getDay();return day===6||day===0;}
@@ -152,6 +153,33 @@ async function fetchLivePrice(){try{const j=await fetchJsonWithFallback('/api/v3
 async function fetchXAU(){try{const r=await fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD',5000);const j=await r.json();const gold=j.items&&j.items[0]?parseFloat(j.items[0].curr):0;if(gold>0){const prev=state.xauPrice;state.xauPrev=prev;state.xauPrice=gold;let dir='NEUTRAL';if(prev>0){if(gold>prev+0.05)dir='BUY';else if(gold<prev-0.05)dir='SELL';else dir='NEUTRAL';}document.getElementById('xauText').innerText=`$${gold.toFixed(2)} | Prev: $${prev>0?prev.toFixed(2):'--'} | Bias: ${dir} | Diff: ${(state.livePrice? (state.livePrice+state.adjust)-gold:0).toFixed(2)}$`;updateTVBox();calc();}else{let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TV Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}}}catch(e){let m=getManualTV();if(m>0){document.getElementById('xauText').innerText=`Manual TV Fallback: $${m.toFixed(2)} | Auto XAU Fail`;updateTVBox();}else{document.getElementById('xauText').innerText='XAU Load Fail - TV Box me Price likh de';updateTVBox();}}}
 async function fetchOneKline(interval,key){try{const rows=await fetchJsonWithFallback('/api/v3/klines?symbol=PAXGUSDT&interval='+interval+'&limit=100');if(!Array.isArray(rows)||rows.length<30)return;const seen=new Set();const clean=[];for(const row of rows){const ts=Number(row[0]);if(seen.has(ts))continue;seen.add(ts);clean.push({t:ts,o:+row[1],h:+row[2],l:+row[3],c:+row[4],v:+row[5],closed:Date.now()>=Number(row[6])})}clean.sort((a,b)=>a.t-b.t);state[key]=clean;}catch(e){}}
 async function fetchCandles(){await Promise.all([fetchOneKline('5m','candles'),fetchOneKline('15m','candles15'),fetchOneKline('30m','candles30'),fetchOneKline('1h','candles1h')]);calc();}
+function getORBPOC(last,atr){
+  let d=new Date();let mins=d.getHours()*60+d.getMinutes();
+  let sess=null;let orbStart=0;
+  if(mins>=810 && mins<900){sess='LONDON';orbStart=810;}
+  else if(mins>=1140 && mins<1260){sess='NEW YORK';orbStart=1140;}
+  else return {active:false,bonus:0,block:false,text:'ORB OFF - Normal Logic Chal Raha Hai | Sirf London 1:30-3:00 & NY 7:00-9:00 me Active'};
+  let adj=state.adjust;
+  let c5=(state.candles||[]).map(x=>({t:x.t,o:x.o+adj,h:x.h+adj,l:x.l+adj,c:x.c+adj,v:x.v||0}));
+  let today=c5.filter(x=>{let dd=new Date(x.t);return dd.getDate()===d.getDate()&&dd.getMonth()===d.getMonth();});
+  let orbCandles=today.filter(x=>{let dd=new Date(x.t);let m=dd.getHours()*60+dd.getMinutes();return m>=orbStart&&m<orbStart+30;});
+  if(orbCandles.length<3) return {active:true,bonus:0,block:false,text:`${sess} ORB Ban Raha Hai... (${orbCandles.length}/6 Candle)`};
+  let orbH=Math.max(...orbCandles.map(x=>x.h)), orbL=Math.min(...orbCandles.map(x=>x.l));
+  let poc=last;
+  if(state.candles1h&&state.candles1h.length>10){
+    let h1=state.candles1h.slice(-24);let maxV=h1.reduce((a,b)=>(b.v||0)>(a.v||0)?b:a,h1[0]);
+    poc=maxV.c+adj;
+  }
+  let distPOC=Math.abs(last-poc);
+  let breakout=null;
+  if(last>orbH) breakout='BUY'; else if(last<orbL) breakout='SELL';
+  let nearPOC=distPOC<=Math.max(6,atr*0.8);
+  let bonus=0,block=false,msg='';
+  if(breakout && nearPOC){bonus=10;msg=`🔥 ${sess} ORB BREAKOUT ${breakout} + POC paas (${poc.toFixed(1)}) +10`;}
+  else if(breakout && !nearPOC){bonus=4;msg=`${sess} ORB Breakout ${breakout} par POC door (${poc.toFixed(1)}) +4`;}
+  else {bonus=0;msg=`${sess} ORB Range me hai | ORB: ${orbL.toFixed(1)}-${orbH.toFixed(1)} | POC: ${poc.toFixed(1)} | Breakout ka Wait`;}
+  return {active:true,bonus,block,breakout,poc,orbH,orbL,text:msg};
+}
 function hidden7(last,atr,candles5,candles1h,candidateDir){
   let delta=0;
   if(!candles1h||candles1h.length<48) return {delta,openBlock:false};
@@ -293,6 +321,9 @@ function calc(){
  const mem=smartMemoryAdj(candidateDir);score+=mem.delta;if(mem.msg)factors.push(mem.msg);
  const h7=hidden7(last,atr,state.candles,state.candles1h,candidateDir);
  score+=h7.delta;factors.push(`H7 (${h7.delta>=0?'+':''}${h7.delta})`);
+ const orb=getORBPOC(last,atr);
+ document.getElementById('orbText').innerText=orb.text;
+ if(orb.active){score+=orb.bonus;factors.push(`ORB+POC (${orb.bonus>=0?'+':''}${orb.bonus})`);}
  let tk=todayKey();let todayCount=state.history.filter(h=>h.date===tk).length;
  if(h7.openBlock) factors.push('Open 30 Min Block');
  if(todayCount>=5) factors.push('Aaj 5 Signal ho gaye');
@@ -302,7 +333,7 @@ function calc(){
  document.getElementById('confText').innerText=`Rule Score: ${score}% ${isSure?'🔥':''}`;document.getElementById('confFill').style.width=score+'%';document.getElementById('confLabel').innerText=confLabel;
  document.getElementById('sureBadgeWrap').style.display=isSure?'block':'none';
  document.getElementById('tpBox').classList.toggle('sureShot',isSure||(state.locked&&state.locked.score>=80));
- document.getElementById('aiBox').innerHTML=`🧠 <b>6 FILTER + 5M/15M/30M/1H + XAU:</b><br>${factors.join(' | ')}<br>6-Filter: ${six.detail}<br>Session: ${sess.label} | VWAP: ${six.vwap.toFixed(1)} | Fib: ${six.fib79.toFixed(1)}-${six.fib618.toFixed(1)} | XAU: ${xauDir}`;
+ document.getElementById('aiBox').innerHTML=`🧠 <b>6 FILTER + 5M/15M/30M/1H + XAU + ORB/POC:</b><br>${factors.join(' | ')}<br>6-Filter: ${six.detail}<br>Session: ${sess.label} | VWAP: ${six.vwap.toFixed(1)} | Fib: ${six.fib79.toFixed(1)}-${six.fib618.toFixed(1)} | XAU: ${xauDir}`;
  const minScore=state.mode==='STRICT'?68:58;const now=Date.now();if(state.locked&&now>state.locked.until){state.locked=null;isLocking=false;}
  let reason='Checking closed-bar rules...';
  if(!state.locked&&!isLocking&&!lossLocked&&!newsNow&&!h7.openBlock&&todayCount<5&&score>=minScore&&tfOk&&xauOk&&closed.length>=25){
