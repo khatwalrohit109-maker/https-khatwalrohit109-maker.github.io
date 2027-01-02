@@ -1,196 +1,343 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>XAUUSD PRO 3-5 SIGNAL</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT HUNTER SMART V2.1 - RK SALVI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#eee;font-family:Arial,sans-serif;padding:8px}
-.card{background:#151515;border:1px solid #333;border-radius:14px;padding:10px;margin-bottom:8px}
-h2{margin:4px 0;font-size:18px}.big{font-size:34px;font-weight:900;text-align:center}
-#live{font-size:32px;font-weight:900;text-align:center;color:#FFD700}
-.small{font-size:12px;color:#aaa;text-align:center}
-.row{display:flex;gap:6px}.box{flex:1;background:#1e1e1e;border-radius:10px;padding:8px;text-align:center}
-.box b{font-size:14px}.green{color:#00ff88}.red{color:#ff4444}.yellow{color:#FFD700}
-.btn{flex:1;padding:12px;border:0;border-radius:10px;font-weight:900;font-size:15px}
-textarea{width:100%;height:90px;background:#111;color:#fff;border:1px solid #333;border-radius:10px;padding:8px;font-size:14px}
-input{width:100%;padding:10px;background:#111;color:#fff;border:1px solid #333;border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #222;padding:5px;text-align:left}
-.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900}
+:root{--bg:#0a0a0a;--card:#171717;--card2:#222;--txt:#fff;--sub:#b5b5b5;--gold:#ffd700;--border:#333}
+body.light{--bg:#f5f5f5;--card:#fff;--card2:#f0f0f0;--txt:#111;--sub:#555;--gold:#b8860b;--border:#ddd}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;margin:0;padding:10px;text-align:center}
+.wrap{max-width:560px;margin:0 auto}.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
+.big{font-size:34px;font-weight:bold;color:var(--gold)}.sig{padding:14px;border-radius:12px;font-size:18px;font-weight:bold;color:#fff;margin-top:8px}
+.buy{background:#00a844}.sell{background:#e51c23}.wait{background:#ef8a00}.off{background:#555}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pill{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px;font-size:13px}
+button,input,select{border-radius:10px;border:1px solid var(--border);padding:10px;font-size:14px}button{background:var(--gold);color:#000;font-weight:bold;cursor:pointer;margin:3px}button.sec{background:var(--card2);color:var(--txt)}button.tfOn{background:#00a844!important;color:#fff!important}
+input,select{background:var(--card2);color:var(--txt);width:100%}.row{display:flex;gap:8px;align-items:center;margin-top:8px}.small{font-size:12px;color:var(--sub)}
+.warn{background:#ff9800;color:#000;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px;display:none}.danger{background:#d32f2f;color:#fff;padding:10px;border-radius:10px;font-weight:bold;margin-top:8px;display:none}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:13px;color:#fff;display:none}.toast.ok{background:#00a844}.toast.err{background:#d32f2f}.toast.info{background:#263238;border:1px solid var(--gold)}
+.log{background:#000;color:#ddd;border-radius:10px;padding:8px;font-size:12px;text-align:left;max-height:220px;overflow:auto;margin-top:8px}
+.tvwrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:8px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:var(--card2);border:1px solid var(--border)}
+.tpPrev{background:#0d2a16;border:1px solid #00a844;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.mt5Box{background:#1a237e;border:1px solid #3949ab;border-radius:10px;padding:12px;margin-top:8px;text-align:left;font-size:16px;line-height:1.8;color:#fff}
+.aiBox{background:#1a0f2e;border:1px solid #8e24aa;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+.xauBox{background:#0d2a16;border:1px solid #00e676;border-radius:10px;padding:10px;margin-top:8px;text-align:left;font-size:13px;color:#fff}
+body.light .tpPrev{background:#e8f5e9;color:#111}body.light .aiBox{background:#f3e5f5;color:#111}body.light .mt5Box{background:#e8eaf6;color:#111}body.light .xauBox{background:#e8f5e9;color:#111}
+.confBar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:6px}.confFill{height:100%;background:linear-gradient(90deg,#ff9800,#00e676);transition:width .3s}
+.liveDot{display:inline-block;width:9px;height:9px;background:#00e676;border-radius:50%;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.sureShot{border:3px solid #ffd700!important;background:linear-gradient(135deg,#3a2a00,#0d2a16)!important;box-shadow:0 0 25px #ffd700}
+.sureBadge{background:#ffd700;color:#000;padding:6px 12px;border-radius:999px;font-weight:bold;font-size:14px;display:inline-block;animation:blink .8s infinite}
+.marketClosedBox{background:#d32f2f;color:#fff;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;display:none}
+.gapOk{color:#00e676;font-weight:bold}.gapBad{color:#ff5252;font-weight:bold}
+.c-buy{color:#00e676;font-weight:900}.c-sl{color:#ff5252;font-weight:900}.c-tp{color:#42a5f5;font-weight:900}
+.histRow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 4px;border-bottom:1px solid #333}.histRow button{padding:5px 7px;font-size:11px;margin:1px}
+.noteBox{background:#111;border:1px solid #ffd700;border-radius:10px;padding:10px;margin-top:8px;text-align:left}body.light .noteBox{background:#fff7e0;color:#111}
+.noteBox textarea{width:100%;height:70px;background:#000;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:14px}body.light .noteBox textarea{background:#fff;color:#111}
+.tvBox{background:#000;border:2px solid #ffd700;border-radius:10px;padding:10px;margin-top:8px;text-align:center}
 </style></head><body>
-
-<div class="card">
-<h2>🟡 XAUUSD LIVE - 【entity-TradingView¦canonical_name=TradingView】 + 【entity-Binance¦canonical_name=Binance】</h2>
-<div id="live">--</div>
-<div class="small" id="live2">Connecting...</div>
-<!-- 【entity-TradingView¦canonical_name=TradingView】 Live Price -->
-<div class="【entity-tradingview¦canonical_name=TradingView】-widget-container" style="margin-top:8px">
-<div class="【entity-tradingview¦canonical_name=TradingView】-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:XAUUSD","width":"100%","colorTheme":"dark","isTransparent":false,"locale":"in"}</script>
+<div id="toast" class="toast"></div>
+<div class="wrap">
+<h2 style="margin:6px 0">🔥 PROFIT HUNTER SMART V2.1 🧠</h2>
+<div style="font-weight:bold;color:var(--gold)">- RK SALVI - FATEHNAGAR -</div>
+<div class="row" style="justify-content:center;flex-wrap:wrap">
+<span class="badge"><span class="liveDot"></span> <span id="connBadge">Checking</span></span>
+<span class="badge" id="sessBadge">🌅 Session: --</span>
+<span class="badge">6 Filter + XAU Confirm FIXED</span>
+<button class="sec" onclick="toggleVoice()" id="voiceBtn">🔊 Voice: ON</button>
+<button class="sec" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+<button class="sec" onclick="toggleLang()" id="langBtn">EN</button>
 </div>
-<div class="small">Upar Live Price dekh, neeche Note likh le</div>
+<div class="marketClosedBox" id="marketClosedBox">🛑 MT5 BAND HAI (Weekend)<br><span style="font-size:13px">PAXG Crypto 24/7 chal raha hai - Sirf dekhne ke liye, Trade Mat Lena</span></div>
+<div class="danger" id="staleBanner">⚠️ Data Stale - Signal Blocked. Last: <span id="lastTime">--</span></div>
+<div class="danger" id="lossBanner">🛑 Daily Risk Lock - New trade paused.</div>
+<div class="warn" id="gapWarn">⚠️ Gap > 2.5$ - Sync karo!</div>
+<div class="warn" id="newsBanner" style="display:none">📰 NEWS TIME - Signal Paused!</div>
+<div class="box">
+<div class="small">🤖 PAXG Proxy Live (PAXG + Adjust = MT5) | XAUUSD Confirm ke saath</div>
+<div class="big" id="price">Loading...</div>
+<div class="grid3"><div class="pill">Bid<br><b id="bid">--</b></div><div class="pill">Ask<br><b id="ask">--</b></div><div class="pill">Spread<br><b id="spread">--</b></div></div>
+<div class="small" id="metaLine" style="margin-top:6px">Adjust: 16.0 | TF: 5M + 15M + 30M + 1H | 6 Filter</div>
+<div class="small" id="gapLine" style="margin-top:6px;font-weight:bold">MT5 Gap: --</div>
+<div class="small" id="candleTimer" style="color:#ffd700;font-weight:bold;margin-top:6px">🕯️ Candle Close: --</div>
+<div class="small" id="liveTick" style="color:#00e676">Live Tick: --</div>
 </div>
-
-<div class="card">
-<h2>📝 Mera Note - Likhne me Aasan</h2>
-<textarea id="myNote" placeholder="Yaha likh... Jaise: Aaj S1 2630 pe BUY lena hai, Bias SELL hai, 3 PM ke baad hi trade..."></textarea>
-<div class="row" style="margin-top:6px"><button class="btn" style="background:#FFD700;color:#000" onclick="saveNote()">💾 NOTE SAVE</button><button class="btn" style="background:#333;color:#fff" onclick="clearNote()">🗑 CLEAR</button></div>
+<div class="box">
+<div class="row" style="justify-content:space-between"><b>📈 Live Chart (PAXG)</b><div><button class="sec" id="tf5Btn" onclick="setTF('5m')">5M</button><button class="sec" id="tf15Btn" onclick="setTF('15m')">15M</button><button class="sec" id="tf30Btn" onclick="setTF('30m')">30M</button><button class="sec" id="tf1hBtn" onclick="setTF('1h')">1H</button><button class="sec" onclick="toggleChart()" id="chartBtn">Hide</button></div></div>
+<div class="small" id="tfLine" style="margin-top:6px">TF: 5M Entry + 15M + 30M + 1H Bias</div>
+<div class="tvwrap" id="tvWrap"><div id="tv_chart" style="height:100%"></div></div>
+<div class="xauBox" id="xauBox">🏆 <b>XAUUSD Confirm:</b> <span id="xauText">Loading XAU...</span><br><span class="small" id="xauDetail">FIXED: Prev Price pehle save hota hai, fir New Price aata hai - Ab NEUTRAL nahi atakega</span></div>
+</div>
+<div class="box" id="mainSignalBox">
+<div id="sigBox" class="sig wait">WAIT - CHECKING...</div>
+<div id="sureBadgeWrap" style="margin-top:8px;display:none"><span class="sureBadge">🔥 HIGH SCORE - 80%+ Setup!</span></div>
+<div style="margin-top:8px"><b id="confText">Rule Score: --</b><div class="confBar"><div class="confFill" id="confFill" style="width:0%"></div></div><div class="small" id="confLabel">--</div></div>
+<div class="aiBox" id="aiBox">🧠 Smart Memory: Loading...</div>
+<div class="small" id="reasonBox" style="margin-top:6px">Reason: --</div>
+<div class="grid2"><div class="pill">Rule Score<br><b id="scoreVal">--</b></div><div class="pill">Lock Left<br><b id="lockLeft">--</b></div></div>
+<div class="grid3"><div class="pill">Entry<br><b id="entryVal">--</b></div><div class="pill">SL (Adaptive)<br><b id="slVal">--</b></div><div class="pill">TP1/2/3<br><b id="tpVal">--</b></div></div>
+<div class="tpPrev" id="tpBox"><b>🎯 TP PREVIEW (PAXG):</b><br><span id="tpPrevText">Loading...</span></div>
+<div class="noteBox">
+<b>👁️ TradingView Live Dekh Ke Yaha Likh Le</b>
+<div style="margin:6px 0;border-radius:8px;overflow:hidden">
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"OANDA:XAUUSD","width":"100%","colorTheme":"dark","isTransparent":false,"locale":"en"}</script></div>
+</div>
+<textarea id="tradeNote" placeholder="Yaha likh... Jaise: S1 3534 pe BUY sochna hai, Bias BUY hai, 3 PM ke baad hi lena..."></textarea>
+<div class="row" style="justify-content:center"><button onclick="saveTradeNote()">💾 NOTE SAVE</button><button class="sec" onclick="clearTradeNote()">🗑 CLEAR</button></div>
 <div class="small" id="noteMsg"></div>
 </div>
-
-<div class="card">
-<div class="row"><div class="box">SIGNAL<div id="sig" class="big">WAIT</div><div id="sigSub" class="small">-</div></div>
-<div class="box">SCORE<div id="score" class="big yellow">0</div><div class="small">Min 6 = LOCKED</div></div></div>
-<div class="row" style="margin-top:6px"><div class="box">ENTRY<b id="entry">--</b></div><div class="box">SL<b id="sl">--</b></div><div class="box">TP<b id="tp">--</b></div></div>
-<div class="row" style="margin-top:6px"><div class="box">7-LOGIC<b id="logic7">--</b></div><div class="box">SIGNAL AAJ<b id="todayCount">0 / 5</b></div></div>
+<div class="mt5Box" id="mt5Box"><b>💙 MT5 FINAL LEVELS:</b><br><span id="mt5FinalText">MT5 Price daalo, fir Exact TP/SL yaha banenge.</span><br><button onclick="copyMT5()" style="margin-top:8px">📋 MT5 Levels Copy</button></div>
+<div class="box" style="margin:10px 0 0;background:var(--card2)"><b>💰 P/L Calculator (Lot: <span id="lotShow">0.01</span> | Account: <span id="accShow">USD</span>)</b>
+<div class="grid4" style="margin-top:6px"><div class="pill" style="background:var(--card)">TP1<br><b id="plTp1" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">TP2<br><b id="plTp2" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">TP3<br><b id="plTp3" style="color:#00e676">--</b></div><div class="pill" style="background:var(--card)">SL<br><b id="plSl" style="color:#ff5252">--</b></div></div>
+<div class="small" id="plNote">USD me 1 Lot = 100 oz | Cent me 1 Lot = 100 Cent-oz - Toggle se apne aap badlega</div></div>
+<div class="small" id="indLine" style="margin-top:8px">EMA: -- | RSI: -- | ATR: --</div>
+<div class="small" id="smcLine">SMC: --</div>
+<div class="row" style="flex-wrap:wrap;justify-content:center">
+<button onclick="syncLock()">🔄 Sync</button><button onclick="copyCard()">📋 Copy</button><button onclick="sendWhatsApp()">💬 WhatsApp</button>
 </div>
-
-<div class="card"><h2>🧠 7 Naya Logic - Bot ke Andar</h2><div id="logicBox" class="small" style="text-align:left;line-height:1.7"></div></div>
-<div class="card"><h2>📊 DAILY BIAS + PIVOT + PDH/PDL</h2><div id="biasBox"></div></div>
-<div class="card"><h2>🎯 AAJ KE LEVEL</h2><div id="levels"></div></div>
-<div class="card"><h2>⚙️ SETTING</h2>
-<div class="row"><button class="btn" style="background:#00ff88;color:#000" onclick="setTF('5m')">5M</button><button class="btn" style="background:#333;color:#fff" onclick="setTF('15m')">15M</button><button class="btn" style="background:#333;color:#fff" onclick="setTF('30m')">30M</button><button class="btn" style="background:#333;color:#fff" onclick="setTF('1h')">1H</button></div>
-<div class="row" style="margin-top:6px"><button class="btn" style="background:#FFD700;color:#000" onclick="manualRefresh()">🔄 REFRESH</button><button class="btn" style="background:#222;color:#fff" onclick="toggleSound()">🔔 SOUND: <span id="snd">ON</span></button></div>
-<div class="small" id="status">Loading...</div></div>
-<div class="card"><h2>📜 SIGNAL HISTORY</h2><div id="hist"></div></div>
-<div class="card"><h2>🤖 AI SAMAJH</h2><div id="aiBox" class="small" style="text-align:left;line-height:1.6"></div></div>
-
+</div>
+<div class="box">
+<b>🧠 SMART MEMORY REPORT</b>
+<div class="small" id="aiReport" style="text-align:left;background:#000;color:#ddd;padding:8px;border-radius:8px;margin-top:6px">Report ban raha hai...</div>
+<b style="display:block;margin-top:10px">📊 Win Rate</b>
+<div class="grid3"><div class="pill">Total<br><b id="wrTotal">0</b></div><div class="pill">Win<br><b id="wrWin" style="color:#00e676">0</b></div><div class="pill">Win %<br><b id="wrPct">0%</b></div></div>
+<div class="small" id="wrDetail">Loss: 0 | Pending: 0</div>
+<b style="display:block;margin-top:10px">📓 Journal - Har Row pe Button</b>
+<div class="small" id="statLine">Signals: 0 | Est P/L: $0</div>
+<div class="log" id="histBox">No records yet.</div>
+<div class="row" style="flex-wrap:wrap;justify-content:center"><button onclick="exportJson()">Export JSON</button><button class="sec" onclick="exportCsv()">Export CSV</button><label class="sec" style="padding:10px;border-radius:10px;cursor:pointer">Import <input type="file" accept=".json,.csv" onchange="importFile(event)" style="display:none"></label><button class="sec" onclick="resetAll()">Reset</button></div>
+<div class="tvBox">
+<b style="font-size:18px;color:#ffd700">TV - $<span id="tvPrice">--</span></b>
+<div style="font-size:11px;color:#aaa">TradingView XAUUSD Live Price</div>
+<input id="tvInp" type="number" step="0.01" placeholder="TV Price yaha likh - Jaise 3600" onchange="saveTVPrice()" style="margin-top:6px">
+<div class="small">TV ka Price dekh ke yaha likh de</div>
+</div>
+</div>
+<div class="box">
+<b>⚙️ Settings ✅</b>
+<div class="grid2">
+<div><span class="small">MT5 Live Price (Chart wala)</span><input id="mt5Inp" type="number" step="0.01" onchange="saveCfg()"></div>
+<div><span class="small">Adjust Offset (Auto)</span><input id="adjInp" type="number" step="0.1" onchange="saveCfg()"></div>
+<div><span class="small">Lot</span><input id="lotInp" type="number" step="0.01" onchange="saveCfg()"></div>
+<div><span class="small">Daily Cap $</span><input id="capInp" type="number" step="5" onchange="saveCfg()"></div>
+<div><span class="small">Mode</span><select id="modeInp" onchange="saveCfg()"><option value="NORMAL">NORMAL</option><option value="STRICT">STRICT</option></select></div>
+<div><span class="small">Account Type</span><select id="accInp" onchange="saveCfg()"><option value="USD">USD / Standard</option><option value="CENT">CENT</option></select></div>
+<div><span class="small">WhatsApp (91...)</span><input id="waInp" type="text" onchange="saveCfg()"></div>
+</div>
+<div class="row" style="justify-content:center"><label class="small"><input type="checkbox" id="newsFilter" checked onchange="saveCfg()"> 📰 News Filter ON</label><label class="small"><input type="checkbox" id="aiLearn" checked onchange="saveCfg()"> 🧠 Smart Memory ON</label><label class="small"><input type="checkbox" id="xauConfirm" checked onchange="saveCfg()"> 🏆 XAU Confirm ON</label></div>
+<div class="row"><button onclick="autoOffset()">⚡ Auto-Offset Now</button><button class="sec" onclick="clearLock()">Unlock</button></div>
+<div class="small">MT5 Price likho > Auto-Offset dabao > Gap 0 ho jayega!</div>
+</div>
+</div>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-let TF='5m', candles=[], candles1h=[], price=0, lastSig='', soundOn=true, todaySigs=0;
-let myTF=localStorage.getItem('xau_tf')||'5m'; TF=myTF;
-document.getElementById('myNote').value=localStorage.getItem('xau_note')||'';
-function saveNote(){localStorage.setItem('xau_note',document.getElementById('myNote').value);document.getElementById('noteMsg').innerText='✅ Save ho gaya! Refresh ke baad bhi rahega';}
-function clearNote(){document.getElementById('myNote').value='';localStorage.removeItem('xau_note');}
-function setTF(t){TF=t;localStorage.setItem('xau_tf',t);fetchAll();}
-function toggleSound(){soundOn=!soundOn;document.getElementById('snd').innerText=soundOn?'ON':'OFF';}
-function manualRefresh(){fetchAll();}
-function ema(arr,p){let k=2/(p+1),e=arr[0];for(let i=1;i<arr.length;i++)e=arr[i]*k+e*(1-k);return e;}
-function sma(arr,p){return arr.slice(-p).reduce((a,b)=>a+b,0)/p;}
-function atr(c,p=14){let s=0;for(let i=c.length-p;i<c.length;i++)s+=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));return s/p;}
-function rsi(c,p=14){let g=0,l=0;for(let i=c.length-p;i<c.length;i++){let d=c[i].c-c[i-1].c;if(d>0)g+=d;else l+=-d;}let rs=(g/p)/((l/p)||0.001);return 100-(100/(1+rs));}
-function vwap(c){let pv=0,v=0;for(let x of c.slice(-50)){pv+=(x.h+x.l+x.c)/3*x.v;v+=x.v;}return pv/(v||1);}
-
-// --- 7 NAYA LOGIC ---
-function getDailyBias(){
- if(candles1h.length<48) return {bias:'NEUTRAL',pdh:0,pdl:0,why:'Data kam'};
- let y=candles1h.slice(-48,-24), t=candles1h.slice(-24);
- let pdh=Math.max(...y.map(x=>x.h)), pdl=Math.min(...y.map(x=>x.l)), pdc=y[y.length-1].c;
- let th=Math.max(...t.map(x=>x.h)), tl=Math.min(...t.map(x=>x.l));
- let bias='NEUTRAL',why='';
- // Sweep logic
- if(th>pdh && t[t.length-1].c<pdh){bias='SELL';why='Kal ke High se Sweep + Wapas Andar = SELL Bias';}
- else if(tl<pdl && t[t.length-1].c>pdl){bias='BUY';why='Kal ke Low se Sweep + Wapas Andar = BUY Bias';}
- else if(price>pdh){bias='BUY';why='Price PDH ke Upar = BUY Bias';}
- else if(price<pdl){bias='SELL';why='Price PDL ke Neeche = SELL Bias';}
- else {bias='NEUTRAL';why='PDH-PDL ke Beech = Range';}
- return {bias,pdh,pdl,pdc,why,th,tl};
+const STORAGE_KEY='rk_ph_smart_v21';
+const defaultState={theme:'dark',lang:'hi',voice:true,chartOpen:true,mt5Price:'',adjust:16.0,lot:0.01,cap:40,mode:'NORMAL',acc:'USD',wa:'91',newsFilter:true,aiLearn:true,xauConfirm:true,lastUpdate:0,candles:[],candles15:[],candles30:[],candles1h:[],tf:'5m',locked:null,history:[],livePrice:0,xauPrice:0,xauPrev:0};
+let state=loadState();let lastVoiceAt=0;let lastBotPrice=0;let priceFrozenSince=0;let toastTimer=null;let lastMT5Levels=null;let tvWidget=null;let lastSlDist=8;let isLocking=false;
+function showToast(msg,type='info'){const el=document.getElementById('toast');el.className='toast '+type;el.innerText=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none'},2800)}
+function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return structuredClone(defaultState);return {...structuredClone(defaultState),...JSON.parse(r)}}catch(e){return structuredClone(defaultState)}}
+function saveState(){try{const slim={...state};delete slim.candles;delete slim.candles15;delete slim.candles30;delete slim.candles1h;localStorage.setItem(STORAGE_KEY,JSON.stringify(slim))}catch(e){}}
+function saveTradeNote(){localStorage.setItem('rk_trade_note',document.getElementById('tradeNote').value);document.getElementById('noteMsg').innerText='✅ Note Save ho gaya! Refresh ke baad bhi rahega';}
+function clearTradeNote(){document.getElementById('tradeNote').value='';localStorage.removeItem('rk_trade_note');document.getElementById('noteMsg').innerText='';}
+function saveTVPrice(){let v=parseFloat(document.getElementById('tvInp').value);if(v){localStorage.setItem('rk_tv_price',v);document.getElementById('tvPrice').innerText=v.toFixed(2);showToast('TV Price Save: '+v,'ok');}}
+function syncInputs(){document.body.classList.toggle('light',state.theme==='light');document.getElementById('voiceBtn').innerText=state.voice?'🔊 Voice: ON':'🔇 Voice: OFF';document.getElementById('themeBtn').innerText=state.theme==='light'?'🌙 Dark':'☀️ Light';document.getElementById('langBtn').innerText=state.lang==='hi'?'EN':'HI';document.getElementById('tvWrap').style.display=state.chartOpen?'block':'none';document.getElementById('chartBtn').innerText=state.chartOpen?'Hide':'Show';document.getElementById('mt5Inp').value=state.mt5Price;document.getElementById('adjInp').value=state.adjust;document.getElementById('lotInp').value=state.lot;document.getElementById('capInp').value=state.cap;document.getElementById('modeInp').value=state.mode;document.getElementById('accInp').value=state.acc||'USD';document.getElementById('waInp').value=state.wa;document.getElementById('newsFilter').checked=state.newsFilter;document.getElementById('aiLearn').checked=state.aiLearn;document.getElementById('xauConfirm').checked=state.xauConfirm;document.getElementById('lotShow').innerText=state.lot;document.getElementById('accShow').innerText=state.acc||'USD';document.getElementById('metaLine').innerText=`Adjust: ${state.adjust} | TF: 5M + 15M + 30M + 1H | 6 Filter + XAU Confirm FIXED`;['5m','15m','30m','1h'].forEach(tf=>{let b=document.getElementById('tf'+tf+'Btn');if(b)b.className=state.tf===tf?'sec tfOn':'sec';});document.getElementById('tfLine').innerText=`TF: ${state.tf.toUpperCase()} Chart | Signal: 5M Entry + 15M + 30M + 1H Bias`;let nt=document.getElementById('tradeNote');if(nt&&!nt.value)nt.value=localStorage.getItem('rk_trade_note')||'';let tv=document.getElementById('tvInp');if(tv&&!tv.value){let s=localStorage.getItem('rk_tv_price');if(s)tv.value=s;}}
+function saveCfg(){state.mt5Price=document.getElementById('mt5Inp').value.trim();state.adjust=parseFloat(document.getElementById('adjInp').value)||16;state.lot=Math.max(0.01,parseFloat(document.getElementById('lotInp').value)||0.01);state.cap=Math.max(10,parseFloat(document.getElementById('capInp').value)||40);state.mode=document.getElementById('modeInp').value;state.acc=document.getElementById('accInp').value;state.wa=document.getElementById('waInp').value.trim()||'91';state.newsFilter=document.getElementById('newsFilter').checked;state.aiLearn=document.getElementById('aiLearn').checked;state.xauConfirm=document.getElementById('xauConfirm').checked;saveState();syncInputs();calc();updateMT5PreviewOnly();}
+function autoOffset(){const mt5=parseFloat(state.mt5Price);if(!mt5||!state.livePrice)return showToast('Pehle Live Price aane do','err');state.adjust=Number((mt5-state.livePrice).toFixed(2));saveState();syncInputs();calc();showToast('Adjust Fix: '+state.adjust,'ok')}
+function toggleVoice(){state.voice=!state.voice;saveState();syncInputs()}function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';saveState();syncInputs();loadTV()}function toggleLang(){state.lang=state.lang==='hi'?'en':'hi';saveState();syncInputs();calc()}function toggleChart(){state.chartOpen=!state.chartOpen;saveState();syncInputs()}
+function setTF(tf){state.tf=tf;saveState();syncInputs();loadTV();calc();showToast('TF: '+tf.toUpperCase(),'info')}
+function loadTV(){try{document.getElementById('tv_chart').innerHTML='';if(window.TradingView){let iv=state.tf==='1h'?'60':state.tf==='30m'?'30':state.tf==='15m'?'15':'5';tvWidget=new TradingView.widget({container_id:'tv_chart',symbol:'BINANCE:PAXGUSDT',interval:iv,theme:state.theme==='light'?'light':'dark',style:'1',autosize:true,hide_side_toolbar:true})}}catch(e){}}
+function clearLock(){state.locked=null;isLocking=false;saveState();calc();showToast('Lock cleared','info')}
+function copyMT5(){if(!lastMT5Levels)return showToast('Pehle MT5 Price daalo','err');const t=`MT5 FINAL LEVELS - ${lastMT5Levels.dir} @ ${lastMT5Levels.entry.toFixed(2)} SL ${lastMT5Levels.sl.toFixed(2)} TP1 ${lastMT5Levels.tp1.toFixed(2)} TP2 ${lastMT5Levels.tp2.toFixed(2)} TP3 ${lastMT5Levels.tp3.toFixed(2)} - RK SALVI`;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>showToast('MT5 Levels Copied','ok')).catch(()=>showToast('Copy Fail','err'))}else{showToast('Copy Fail','err')}}
+function isMT5Closed(){const day=new Date().getDay();return day===6||day===0;}
+function isNewsTime(){if(!state.newsFilter)return false;const d=new Date();const m=d.getHours()*60+d.getMinutes();const n=[18*60,18*60+30,20*60+15,20*60+30];for(const x of n){if(Math.abs(m-x)<=15)return true}return false}
+function getSessionInfo(){const d=new Date();const h=d.getHours()+d.getMinutes()/60;if(h>=7.5&&h<11.5) return {name:'ASIA',label:'🌅 ASIA 7:30-11:30',bonus:-2,best:false};if(h>=13.5&&h<17.5) return {name:'LONDON',label:'🇬🇧 LONDON 1:30-5:30',bonus:4,best:true};if(h>=19&&h<23) return {name:'NEW YORK',label:'🇺🇸 NEW YORK 7-11',bonus:4,best:true};return {name:'OFF',label:'⏳ OFF SESSION',bonus:-6,best:false};}
+function smartMemoryAdj(dir){if(!state.aiLearn||!dir||state.history.length<3)return {delta:0,msg:''};const sameDir=state.history.filter(h=>h.dir===dir);const losses=sameDir.filter(h=>h.status==='SL').length;const wins=sameDir.filter(h=>h.status==='TP1'||h.status==='TP2'||h.status==='TP3').length;if(sameDir.length>=3&&losses>wins)return {delta:-15,msg:`⚠️ Memory: ${dir} me ${losses} SL vs ${wins} Win (-15)`};if(wins>=3&&wins>losses)return {delta:+5,msg:`✅ Memory: ${dir} me ${wins} Win vs ${losses} SL (+5)`};return {delta:0,msg:''};}
+function playSignalAlert(dir,score){if(!state.voice)return;const now=Date.now();if(now-lastVoiceAt<180000)return;lastVoiceAt=now;try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.type='sine';o.frequency.value=dir==='BUY'?740:520;g.gain.value=0.08;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.25)}catch(e){}try{if('speechSynthesis' in window){const t=state.lang==='en'?`Alert: ${dir} setup, score ${score}. Check MT5.`:`अलर्ट: ${dir} सेटअप, स्कोर ${score}. MT5 जांचें.`;const m=new SpeechSynthesisUtterance(t);m.lang=state.lang==='en'?'en-US':'hi-IN';window.speechSynthesis.cancel();window.speechSynthesis.speak(m)}}catch(e){}}
+function ema(arr,p){let k=2/(p+1),e=arr[0];for(let i=1;i<arr.length;i++)e=arr[i]*k+e*(1-k);return e}
+function wilderRsi(c,p=14){if(c.length<=p)return 50;let g=0,l=0;for(let i=1;i<=p;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l+=-d}let ag=g/p,al=l/p;for(let i=p+1;i<c.length;i++){let d=c[i]-c[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p}return al===0?100:Math.round(100-(100/(1+ag/al)))}
+function wilderAtr(c,p=14){if(c.length<=p)return 6;let trs=[];for(let i=1;i<c.length;i++){let cur=c[i],prev=c[i-1];trs.push(Math.max(cur.h-cur.l,Math.abs(cur.h-prev.c),Math.abs(cur.l-prev.c)))}let atr=trs.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<trs.length;i++)atr=(atr*(p-1)+trs[i])/p;return atr}
+async function fetchWithTimeout(url,ms=5000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});return r;}finally{clearTimeout(t);}}
+async function fetchJsonWithFallback(path){const urls=['https://data-api.binance.vision'+path,'https://api.binance.com'+path];for(const u of urls){try{const r=await fetchWithTimeout(u,5000);if(!r.ok) continue;const j=await r.json();if(j) return j;}catch(e){continue;}}throw new Error('Both APIs failed');}
+async function fetchLivePrice(){try{const j=await fetchJsonWithFallback('/api/v3/ticker/price?symbol=PAXGUSDT');if(j.price){const raw=parseFloat(j.price);const botPrice=raw+state.adjust;if(lastBotPrice===0 || Math.abs(botPrice-lastBotPrice)>=0.01){lastBotPrice=botPrice;priceFrozenSince=0;}else if(!priceFrozenSince){priceFrozenSince=Date.now();}state.livePrice=raw;state.lastUpdate=Date.now();document.getElementById('connBadge').innerText='LIVE • PAXG 24/7';document.getElementById('liveTick').innerText='Live Tick: '+new Date().toLocaleTimeString()+' - Proxy: '+raw.toFixed(2)+' | Adj: '+state.adjust+' = '+botPrice.toFixed(2);calc();}}catch(e){}}
+async function fetchXAU(){try{const r=await fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD',5000);const j=await r.json();const gold=j.items&&j.items[0]?parseFloat(j.items[0].curr):0;if(gold>0){const prev=state.xauPrice;state.xauPrev=prev;state.xauPrice=gold;let dir='NEUTRAL';if(prev>0){if(gold>prev+0.05)dir='BUY';else if(gold<prev-0.05)dir='SELL';else dir='NEUTRAL';}document.getElementById('xauText').innerText=`$${gold.toFixed(2)} | Prev: $${prev>0?prev.toFixed(2):'--'} | Bias: ${dir} | Diff: ${(state.livePrice? (state.livePrice+state.adjust)-gold:0).toFixed(2)}$`;let tv=document.getElementById('tvPrice');if(tv)tv.innerText=gold.toFixed(2);calc();}}catch(e){document.getElementById('xauText').innerText='XAU Load Fail (CORS/Timeout) - PAXG se hi Signal banega';}}
+async function fetchOneKline(interval,key){try{const rows=await fetchJsonWithFallback('/api/v3/klines?symbol=PAXGUSDT&interval='+interval+'&limit=100');if(!Array.isArray(rows)||rows.length<30)return;const seen=new Set();const clean=[];for(const row of rows){const ts=Number(row[0]);if(seen.has(ts))continue;seen.add(ts);clean.push({t:ts,o:+row[1],h:+row[2],l:+row[3],c:+row[4],v:+row[5],closed:Date.now()>=Number(row[6])})}clean.sort((a,b)=>a.t-b.t);state[key]=clean;}catch(e){}}
+async function fetchCandles(){await Promise.all([fetchOneKline('5m','candles'),fetchOneKline('15m','candles15'),fetchOneKline('30m','candles30'),fetchOneKline('1h','candles1h')]);calc();}
+function hidden7(last,atr,candles5,candles1h,candidateDir){
+  let delta=0;
+  if(!candles1h||candles1h.length<48) return {delta,openBlock:false};
+  let adj=state.adjust;
+  let h1=candles1h.map(x=>({h:x.h+adj,l:x.l+adj,c:x.c+adj}));
+  let y=h1.slice(-48,-24), t=h1.slice(-24);
+  let pdh=Math.max(...y.map(x=>x.h)), pdl=Math.min(...y.map(x=>x.l)), pdc=y[y.length-1].c;
+  let th=Math.max(...t.map(x=>x.h)), tl=Math.min(...t.map(x=>x.l));
+  let bias='NEUTRAL';
+  if(th>pdh && t[t.length-1].c<pdh) bias='SELL';
+  else if(tl<pdl && t[t.length-1].c>pdl) bias='BUY';
+  else if(last>pdh) bias='BUY';
+  else if(last<pdl) bias='SELL';
+  if(bias===candidateDir && bias!=='NEUTRAL') delta+=6;
+  else if(bias!=='NEUTRAL' && bias!==candidateDir) delta-=6;
+  let P=(pdh+pdl+pdc)/3, R1=2*P-pdl, S1=2*P-pdh;
+  if(candidateDir==='BUY' && Math.abs(last-S1)<atr*0.6) delta+=5;
+  if(candidateDir==='SELL' && Math.abs(last-R1)<atr*0.6) delta+=5;
+  if(candidateDir==='BUY' && Math.abs(last-R1)<atr*0.6) delta-=5;
+  if(candidateDir==='SELL' && Math.abs(last-S1)<atr*0.6) delta-=5;
+  if(candidateDir==='BUY' && Math.abs(last-pdl)<atr*0.6) delta+=3;
+  if(candidateDir==='SELL' && Math.abs(last-pdh)<atr*0.6) delta+=3;
+  let eq=(pdh+pdl)/2;
+  if(last>eq && candidateDir==='BUY') delta-=4;
+  if(last<eq && candidateDir==='SELL') delta-=4;
+  if(candles5 && candles5.length>=20){
+    let l5=candles5.slice(-5).reduce((a,b)=>a+(b.v||0),0)/5;
+    let p10=candles5.slice(-15,-5).reduce((a,b)=>a+(b.v||0),0)/10;
+    if(l5>p10*1.05) delta+=3; else delta-=3;
+  }
+  let d=new Date(), mins=d.getHours()*60+d.getMinutes(), openBlock=false;
+  for(let o of [7*60+30,13*60+30,19*60+30]){ if(mins>=o && mins<o+30) openBlock=true; }
+  if(d.getDay()===1 && mins>=210 && mins<240) openBlock=true;
+  return {delta,openBlock};
 }
-function getPivot(pdh,pdl,pdc){
- let P=(pdh+pdl+pdc)/3, R1=2*P-pdl, S1=2*P-pdh, R2=P+(pdh-pdl), S2=P-(pdh-pdl);
- return {P,R1,S1,R2,S2};
+function calc6Filters(base,last,closes,dir){
+  if(base.length<40) return {score6:0,pass:0,total:6,detail:'Data Kam Hai',vwap:last,fib618:last,fib79:last,obLow:last};
+  const e9=ema(closes,9),e21=ema(closes,21);
+  let pv=0,vv=0;base.slice(-50).forEach(k=>{let typ=(k.h+k.l+k.c)/3;pv+=typ*(k.v||1);vv+=(k.v||1);});let vwap=pv/Math.max(1,vv);
+  let swingH=Math.max(...closes.slice(-50)),swingL=Math.min(...closes.slice(-50));
+  let fib618=swingH-(swingH-swingL)*0.618,fib79=swingH-(swingH-swingL)*0.79;
+  let lc=base[base.length-1];let upWick=lc.h-Math.max(lc.o,lc.c),downWick=Math.min(lc.o,lc.c)-lc.l;
+  let chochBull=last>Math.max(...base.slice(-80,-40).map(x=>x.h)),chochBear=last<Math.min(...base.slice(-80,-40).map(x=>x.l));
+  let obLow=Math.min(...base.slice(-6).map(x=>x.l)),obHigh=Math.max(...base.slice(-6).map(x=>x.h));
+  let pass=0,msgs=[];
+  if(dir==='BUY'){
+    if(e9>e21){pass++;msgs.push('EMA BUY OK');}
+    if(last>vwap-2){pass++;msgs.push('VWAP Upar OK');}
+    if(last>=fib79-2&&last<=fib618+5){pass++;msgs.push('Fib Golden BUY OK');}
+    if(last>obLow){pass++;msgs.push('OB Support OK');}
+    if(chochBull){pass++;msgs.push('Sweep UP OK');}
+    if(downWick>upWick*1.2){pass++;msgs.push('Buyer Wick OK');}
+  }else{
+    if(e9<e21){pass++;msgs.push('EMA SELL OK');}
+    if(last<vwap+2){pass++;msgs.push('VWAP Neeche OK');}
+    if(last>=fib79-5&&last<=fib618+2){pass++;msgs.push('Fib Golden SELL OK');}
+    if(last<obHigh){pass++;msgs.push('OB Resistance OK');}
+    if(chochBear){pass++;msgs.push('Sweep DOWN OK');}
+    if(upWick>downWick*1.2){pass++;msgs.push('Seller Wick OK');}
+  }
+  let score6=(pass-3)*5;
+  return {score6,pass,total:6,detail:msgs.join(' | '),vwap,fib618,fib79,obLow,e9,e21,upWick,downWick,chochBull,chochBear};
 }
-function getPremium(pdh,pdl){let eq=(pdh+pdl)/2; return price>eq?'PREMIUM (Upar - Sirf SELL socho)':'DISCOUNT (Neeche - Sirf BUY socho)';}
-function getVolume(){
- if(candles.length<20) return {ok:false,txt:'-'};
- let last5=candles.slice(-5).reduce((a,b)=>a+b.v,0)/5, prev10=candles.slice(-15,-5).reduce((a,b)=>a+b.v,0)/10;
- let up=last5>prev10*1.05;
- return {ok:up,txt:up?'Volume BADH raha ✅':'Volume GHAT raha ⚠️',ratio:(last5/(prev10||1)).toFixed(2)};
+function calcBiasFor(candlesArr,last){
+  if(!candlesArr||candlesArr.length<30) return {dir:'NEUTRAL',e9:0,e21:0,diff:0};
+  const adj=state.adjust; const cc=candlesArr.map(x=>({o:x.o+adj,h:x.h+adj,l:x.l+adj,c:x.c+adj}));
+  const closes=cc.map(x=>x.c); const e9=ema(closes,9),e21=ema(closes,21); const diff=last-closes[closes.length-4];
+  let dir='NEUTRAL'; if(diff>0&&e9>e21) dir='BUY'; else if(diff<0&&e9<e21) dir='SELL';
+  return {dir,e9,e21,diff};
 }
-function isOpen30(){
- let d=new Date(), h=d.getHours(), m=d.getMinutes(), mins=h*60+m;
- // Session Open: Asia 7:30, London 13:30, NY 19:00 - Pehle 30 Min Block
- let opens=[7*60+30,13*60+30,19*60+30];
- for(let o of opens){ if(mins>=o && mins<o+30) return true; }
- if(d.getDay()===1 && mins>=3*60+30 && mins<4*60) return true; // Monday Open
- return false;
+function updateMT5PreviewOnly(){
+  const mt5P=parseFloat(state.mt5Price);
+  if(!mt5P){lastMT5Levels=null;document.getElementById('mt5FinalText').innerText='MT5 Price daalo, fir Exact TP/SL yaha banenge.';return;}
+  if(state.locked){return;}
+  let last=state.livePrice?state.livePrice+state.adjust:mt5P;
+  let dir='BUY';
+  let b1h=calcBiasFor(state.candles1h,last), b30=calcBiasFor(state.candles30,last), b15=calcBiasFor(state.candles15,last);
+  let votes=[b1h.dir,b30.dir,b15.dir].filter(d=>d!=='NEUTRAL');
+  if(votes.length){let buys=votes.filter(d=>d==='BUY').length; dir=buys>votes.length/2?'BUY':'SELL';}
+  else {dir=last>=mt5P?'BUY':'SELL';}
+  let d=lastSlDist||8;
+  let mEntry=mt5P, mSl=dir==='BUY'?mEntry-d:mEntry+d;
+  let mTp1=dir==='BUY'?mEntry+d*1.2:mEntry-d*1.2, mTp2=dir==='BUY'?mEntry+d*2:mEntry-d*2, mTp3=dir==='BUY'?mEntry+d*3:mEntry-d*3;
+  lastMT5Levels={dir,entry:mEntry,sl:mSl,tp1:mTp1,tp2:mTp2,tp3:mTp3};
+  const buyColor=dir==='BUY'?'c-buy':'c-sl';
+  document.getElementById('mt5FinalText').innerHTML=`<span class="${buyColor}">${dir} @ ${mEntry.toFixed(2)}</span> | <span class="c-sl">SL: ${mSl.toFixed(2)}</span> | <span class="c-tp">TP1: ${mTp1.toFixed(2)} | TP2: ${mTp2.toFixed(2)} | TP3: ${mTp3.toFixed(2)}</span><br><span style="font-size:11px;color:#ccc">Preview Only - LOCKED Signal ka Wait karo | 1H: ${b1h.dir} | 30M: ${b30.dir} | 15M: ${b15.dir}</span>`;
 }
-
-async function fetchAll(){
- try{
-  let u1=`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${TF}&limit=120`;
-  let u2=`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=60`;
-  let [r1,r2]=await Promise.all([fetch(u1),fetch(u2)]);
-  let d1=await r1.json(), d2=await r2.json();
-  candles=d1.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}));
-  candles1h=d2.map(x=>({t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}));
-  price=candles[candles.length-1].c;
-  document.getElementById('live').innerText='$'+price.toFixed(2);
-  document.getElementById('live2').innerText='Binance PAXG • '+new Date().toLocaleTimeString('hi-IN')+' • TF: '+TF;
-  calc();
- }catch(e){document.getElementById('status').innerText='Net Error - Retry...';}
+function getPLMultiplier(){return state.acc==='CENT'?10000:100;}
+function updatePL(slDist){
+  const lot=state.lot; const perDollar=lot*getPLMultiplier(); const unit=state.acc==='CENT'?'¢':'$';
+  document.getElementById('plTp1').innerText='+'+unit+(slDist*1.2*perDollar).toFixed(1);
+  document.getElementById('plTp2').innerText='+'+unit+(slDist*2*perDollar).toFixed(1);
+  document.getElementById('plTp3').innerText='+'+unit+(slDist*3*perDollar).toFixed(1);
+  document.getElementById('plSl').innerText='-'+unit+(slDist*perDollar).toFixed(1);
 }
-
 function calc(){
- let c=candles, closes=c.map(x=>x.c);
- let e9=ema(closes,9), e21=ema(closes,21), e50=ema(closes,50), e200=ema(closes,200);
- let r=rsi(c,14), a=atr(c,14), vw=vwap(c);
- let last=c[c.length-1], prev=c[c.length-2];
- let {bias,pdh,pdl,pdc,why}=getDailyBias();
- let piv=getPivot(pdh,pdl,pdc);
- let prem=getPremium(pdh,pdl), premIsBuy=prem.includes('DISCOUNT');
- let vol=getVolume();
- let openBlock=isOpen30();
-
- // Purana Logic + Naya 7 Soft Score
- let score=0, reasons=[];
- // Base Trend
- if(price>e50 && price>e200){score+=2;reasons.push('Trend UP');}
- if(price<e50 && price<e200){score-=2;reasons.push('Trend DOWN');}
- if(price>e9 && price>e21){score+=1;reasons.push('EMA 9/21 UP');}
- if(price<e9 && price<e21){score-=1;reasons.push('EMA 9/21 DOWN');}
- if(r>55){score+=1;reasons.push('RSI Strong');} if(r<45){score-=1;reasons.push('RSI Weak');}
- if(price>vw){score+=1;reasons.push('VWAP Upar');} else {score-=1;reasons.push('VWAP Neeche');}
- // 4. Daily Bias - Soft +2 / -3
- if(bias==='BUY'){score+=2;reasons.push('Daily Bias BUY +2');}
- if(bias==='SELL'){score-=2;reasons.push('Daily Bias SELL -2');}
- // 15. Pivot S1/R1 - Price S1 ke paas + Bounce = BUY bonus
- if(Math.abs(price-piv.S1)<a*0.5){score+=2;reasons.push('Pivot S1 pe hai +2');}
- if(Math.abs(price-piv.R1)<a*0.5){score-=2;reasons.push('Pivot R1 pe hai -2');}
- // 2. PDH/PDL
- if(Math.abs(price-pdl)<a*0.5){score+=1;reasons.push('PDL Support +1');}
- if(Math.abs(price-pdh)<a*0.5){score-=1;reasons.push('PDH Resistance -1');}
- // 13. Premium/Discount - Ulta Trade pe Penalty
- if(premIsBuy && score<0){score-=1;reasons.push('Discount me SELL mat lo -1');}
- if(!premIsBuy && score>0){score-=1;reasons.push('Premium me BUY mat lo -1');}
- // 22. Volume
- if(vol.ok){score+=1;reasons.push('Volume Confirm +1');} else {score-=1;reasons.push('Volume Kamzor -1');}
- // Engulfing
- let engBull=last.c>last.o && last.c>prev.h && last.o<prev.c;
- let engBear=last.c<last.o && last.c<prev.l && last.o>prev.c;
- if(engBull){score+=2;reasons.push('Bullish Engulfing +2');}
- if(engBear){score-=2;reasons.push('Bearish Engulfing -2');}
-
- // 10. No Setup = No Trade + 6. Open 30 Block
- let sig='WAIT', sub='Setup nahi bana';
- let isLocked=false;
- if(openBlock){sig='WAIT';sub='⏸️ Session Open ke 30 Min - RUKO, Trap se bacho';}
- else if(Math.abs(score)<6){sig='WAIT';sub='Score '+score+' - No Setup = No Trade';}
- else if(score>=6){sig='BUY';sub='LOCKED BUY';isLocked=true;}
- else if(score<=-6){sig='SELL';sub='LOCKED SELL';isLocked=true;}
-
- // 3-5 Signal Control: Agar aaj 5 ho gaye to WAIT
- if(todaySigs>=5 && isLocked){sig='WAIT';sub='Aaj 5 Signal ho gaye - Bas!';isLocked=false;}
-
- let el=document.getElementById('sig'); el.innerText=sig;
- el.className='big '+(sig==='BUY'?'green':sig==='SELL'?'red':'yellow');
- document.getElementById('sigSub').innerText=sub;
- document.getElementById('score').innerText=score;
- let entry=price, sl=sig==='BUY'?entry-a*1.5:entry+a*1.5, tp1=sig==='BUY'?entry+a*1.5:entry-a*1.5, tp2=sig==='BUY'?entry+a*3:entry-a*3;
- document.getElementById('entry').innerText='$'+entry.toFixed(2);
- document.getElementById('sl').innerText='$'+sl.toFixed(2);
- document.getElementById('tp').innerText='$'+tp2.toFixed(2);
- document.getElementById('todayCount').innerText=todaySigs+' / 5';
- document.getElementById('logic7').innerText=(openBlock?'OPEN-BLOCK | ':'')+bias+' | '+prem.split(' ')[0]+' | Vol:'+vol.ratio;
-
- document.getElementById('logicBox').innerHTML=
- `✅ <b>4. Daily Bias:</b> ${bias} - ${why}<br>✅ <b>2. PDH/PDL:</b> PDH $${pdh.toFixed(2)} / PDL $${pdl.toFixed(2)}<br>✅ <b>15. Fib Pivot:</b> S1 $${piv.S1.toFixed(2)} / P $${piv.P.toFixed(2)} / R1 $${piv.R1.toFixed(2)}<br>✅ <b>13. Premium/Discount:</b> ${prem}<br>✅ <b>22. Volume:</b> ${vol.txt} (x${vol.ratio})<br>✅ <b>10. No Setup:</b> Score 6 se kam = No Trade<br>✅ <b>6. Open 30 Min:</b> ${openBlock?'⛔ BLOCK - Abhi Ruko':'✅ Open ho gaya, Trade chalega'}`;
-
- document.getElementById('biasBox').innerHTML=`<table><tr><td>Daily Bias</td><td><b>${bias}</b> - ${why}</td></tr><tr><td>PDH / PDL</td><td>$${pdh.toFixed(2)} / $${pdl.toFixed(2)}</td></tr><tr><td>Pivot S1 / R1</td><td>$${piv.S1.toFixed(2)} / $${piv.R1.toFixed(2)}</td></tr><tr><td>Premium/Discount</td><td>${prem}</td></tr></table>`;
- document.getElementById('levels').innerHTML=`<table><tr><td>R2</td><td>$${piv.R2.toFixed(2)}</td></tr><tr><td>R1</td><td>$${piv.R1.toFixed(2)}</td></tr><tr><td>Pivot P</td><td>$${piv.P.toFixed(2)}</td></tr><tr><td>S1</td><td>$${piv.S1.toFixed(2)}</td></tr><tr><td>S2</td><td>$${piv.S2.toFixed(2)}</td></tr><tr><td>PDH / PDL</td><td>$${pdh.toFixed(2)} / $${pdl.toFixed(2)}</td></tr></table>`;
- document.getElementById('aiBox').innerHTML=`Price <b>$${price.toFixed(2)}</b> | EMA9 $${e9.toFixed(2)} | RSI ${r.toFixed(0)} | VWAP $${vw.toFixed(2)} | ATR $${a.toFixed(2)}<br><br>${reasons.join(' • ')}<br><br><b>Target: Din me 3-5 Signal.</b> Score 6+ aaye tabhi LOCKED. Volume + Bias + Pivot sab mil jaye to Signal Pakka.`;
- document.getElementById('status').innerText='Updated: '+new Date().toLocaleTimeString('hi-IN')+' | TF '+TF;
-
- if(isLocked && lastSig!==sig+entry.toFixed(0)){
-   lastSig=sig+entry.toFixed(0); todaySigs++;
-   let h=document.getElementById('hist'); h.innerHTML=`<div>✅ ${new Date().toLocaleTimeString('hi-IN')} - <b>${sig}</b> @ $${entry.toFixed(2)} | SL $${sl.toFixed(2)} | TP $${tp2.toFixed(2)} | Score ${score}</div>`+h.innerHTML;
-   if(soundOn){try{new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play();}catch(e){}}
- }
+ const tfMin=state.tf==='1h'?60:state.tf==='30m'?30:state.tf==='15m'?15:5; const nowMs=Date.now();const nextClose=Math.ceil(nowMs/(tfMin*60*1000))*(tfMin*60*1000);const leftSec=Math.max(0,Math.floor((nextClose-nowMs)/1000));document.getElementById('candleTimer').innerText=`🕯️ ${tfMin} Min Candle Close: ${Math.floor(leftSec/60)}m ${leftSec%60}s`;
+ const sess=getSessionInfo(); document.getElementById('sessBadge').innerText=sess.label;
+ updateMT5PreviewOnly();
+ const mt5Closed=isMT5Closed();document.getElementById('marketClosedBox').style.display=mt5Closed?'block':'none';
+ if(state.livePrice){const lastP=state.livePrice+state.adjust;document.getElementById('price').innerText=lastP.toFixed(2);document.getElementById('bid').innerText=(lastP-0.2).toFixed(2);document.getElementById('ask').innerText=(lastP+0.2).toFixed(2);document.getElementById('spread').innerText='0.40'}
+ if(mt5Closed){document.getElementById('sigBox').className='sig off';document.getElementById('sigBox').innerText='🛑 MT5 BAND - NO SIGNAL (PAXG dekhne ke liye ON hai)';document.getElementById('reasonBox').innerText='Reason: MT5 Weekend Band | PAXG 24/7 dekh sakte ho, Trade Monday ko';renderHist();return;}
+ const ageSec=state.lastUpdate?Math.floor((Date.now()-state.lastUpdate)/1000):9999;const stale=!state.candles.length||ageSec>30;
+ document.getElementById('staleBanner').style.display=stale?'block':'none';document.getElementById('lastTime').innerText=state.lastUpdate?new Date(state.lastUpdate).toLocaleTimeString():'--';
+ if(stale||!state.livePrice){document.getElementById('sigBox').className='sig off';document.getElementById('sigBox').innerText='OFFLINE / WAIT';renderHist();return}
+ const adj=state.adjust;const c=state.candles.map(x=>({t:x.t,o:x.o+adj,h:x.h+adj,l:x.l+adj,c:x.c+adj,v:x.v||1,closed:x.closed}));
+ const closed=c.filter(x=>x.closed);const base=closed.length>=25?closed:c;const closes=base.map(x=>x.c);const last=state.livePrice+adj;
+ const mt5P=parseFloat(state.mt5Price);
+ if(mt5P){const gap=last-mt5P;const el=document.getElementById('gapLine');if(Math.abs(gap)<=1){el.innerHTML=`MT5 Gap: <span class="gapOk">${gap.toFixed(2)}$ ✅ Match</span>`}else if(Math.abs(gap)<=2.5){el.innerHTML=`MT5 Gap: <span style="color:#ff9800;font-weight:bold">${gap.toFixed(2)}$ ⚠️ Offset Check</span>`}else{el.innerHTML=`MT5 Gap: <span class="gapBad">${gap.toFixed(2)}$ ❌ Auto-Offset Dabao</span>`}}else{document.getElementById('gapLine').innerText='MT5 Gap: -- | MT5 Price daalo to Gap dikhega'}
+ const e9=ema(closes,9),e21=ema(closes,21);const rsi=wilderRsi(closes,14),atr=wilderAtr(base,14);
+ const atrMult=atr>10?1.5:atr<5?1.1:1.35;const slDist=Math.max(5,Math.min(16,atr*atrMult));lastSlDist=slDist;const spread=Math.max(0.35,atr*0.05);
+ document.getElementById('price').innerText=last.toFixed(2);document.getElementById('bid').innerText=(last-spread/2).toFixed(2);document.getElementById('ask').innerText=(last+spread/2).toFixed(2);document.getElementById('spread').innerText=spread.toFixed(2);
+ const histStats=renderHist();const lossLocked=histStats.net<=-state.cap;document.getElementById('lossBanner').style.display=lossLocked?'block':'none';
+ const newsNow=isNewsTime();document.getElementById('newsBanner').style.display=newsNow?'block':'none';
+ const diff=last-closes[closes.length-4];
+ let score=50;const factors=[];
+ if(diff>0){score+=12;factors.push('Trend UP +12')}else{score-=12;factors.push('Trend DOWN -12')}
+ if(e9>e21){score+=12;factors.push('EMA UP +12')}else{score-=12;factors.push('EMA DOWN -12')}
+ if(rsi<72&&rsi>28){score+=8;factors.push('RSI OK +8')}else{score-=10;factors.push('RSI Over -10')}
+ const r1=Math.max(...base.slice(-20).map(x=>x.h)),s1=Math.min(...base.slice(-20).map(x=>x.l));
+ if(last>r1){score+=8;factors.push('BOS UP +8')}else if(last<s1){score-=8;factors.push('BOS DOWN -8')}else{factors.push('Range 0')}
+ const lc=closed[closed.length-1];const body=Math.abs(lc.c-lc.o);const range=lc.h-lc.l;if(range>0&&body/range>0.6){score+=5;factors.push('Strong Candle +5')}
+ if(spread>1.2){score-=10;factors.push('Spread High -10')}
+ const candidateDir=(diff>0&&e9>=e21)?'BUY':(diff<0&&e9<=e21)?'SELL':(diff>=0?'BUY':'SELL');
+ const six=calc6Filters(base,last,closes,candidateDir);score+=six.score6;factors.push(`6-Filter: ${six.pass}/6 (${six.score6>=0?'+':''}${six.score6})`);
+ score+=sess.bonus;factors.push(`Session ${sess.name} (${sess.bonus>=0?'+':''}${sess.bonus})`);
+ const b1h=calcBiasFor(state.candles1h,last), b30=calcBiasFor(state.candles30,last), b15=calcBiasFor(state.candles15,last);
+ factors.push(`1H: ${b1h.dir} | 30M: ${b30.dir} | 15M: ${b15.dir}`);
+ let tfBonus=0, tfOk=true, matchCount=0, totalVotes=0;
+ [b1h,b30,b15].forEach(b=>{if(b.dir!=='NEUTRAL'){totalVotes++; if(b.dir===candidateDir) matchCount++;}});
+ if(totalVotes===0){tfBonus=0;}
+ else if(matchCount===totalVotes){tfBonus=8; factors.push(`TF MATCH ✅ Sab ${candidateDir} +8`);}
+ else if(matchCount>=1){tfBonus=2; factors.push(`TF 1/3 Match +2`);}
+ else {tfBonus=-12; tfOk=false; factors.push(`TF MISMATCH ❌ -12 - WAIT`);}
+ score+=tfBonus;
+ let xauOk=true;let xauDir='NEUTRAL';
+ if(state.xauConfirm&&state.xauPrice>0&&state.xauPrev>0){if(state.xauPrice>state.xauPrev+0.05)xauDir='BUY';else if(state.xauPrice<state.xauPrev-0.05)xauDir='SELL';else xauDir='NEUTRAL';if(xauDir!=='NEUTRAL'&&xauDir!==candidateDir){xauOk=false;score-=12;factors.push(`XAU MISMATCH ❌ XAU ${xauDir} vs PAXG ${candidateDir} -12`)}else if(xauDir===candidateDir){score+=8;factors.push(`XAU CONFIRM ✅ XAU bhi ${candidateDir} +8`)}}
+ const mem=smartMemoryAdj(candidateDir);score+=mem.delta;if(mem.msg)factors.push(mem.msg);
+ const h7=hidden7(last,atr,state.candles,state.candles1h,candidateDir);
+ score+=h7.delta;
+ let todayCount=state.history.filter(h=>{let d=new Date();return h.time && new Date().toDateString()===d.toDateString()}).length;
+ if(h7.openBlock) factors.push('Open 30 Min Block');
+ if(todayCount>=5) factors.push('Aaj 5 Signal ho gaye');
+ score=Math.max(5,Math.min(95,Math.round(score)));
+ const isSure=score>=80;
+ const confLabel=score>=80?'🔥 Strong Rule Alignment':score>=75?'✅ Good Alignment':score>=58?'⚠️ Medium':'❌ Weak / WAIT';
+ document.getElementById('confText').innerText=`Rule Score: ${score}% ${isSure?'🔥':''}`;document.getElementById('confFill').style.width=score+'%';document.getElementById('confLabel').innerText=confLabel;
+ document.getElementById('sureBadgeWrap').style.display=isSure?'block':'none';
+ document.getElementById('tpBox').classList.toggle('sureShot',isSure||(state.locked&&state.locked.score>=80));
+ document.getElementById('aiBox').innerHTML=`🧠 <b>6 FILTER + 5M/15M/30M/1H + XAU:</b><br>${factors.join(' | ')}<br>6-Filter: ${six.detail}<br>Session: ${sess.label} | VWAP: ${six.vwap.toFixed(1)} | Fib: ${six.fib79.toFixed(1)}-${six.fib618.toFixed(1)} | XAU: ${xauDir}`;
+ const minScore=state.mode==='STRICT'?68:58;const now=Date.now();if(state.locked&&now>state.locked.until){state.locked=null;isLocking=false;}
+ let reason='Checking closed-bar rules...';
+ if(!state.locked&&!isLocking&&!lossLocked&&!newsNow&&!h7.openBlock&&todayCount<5&&score>=minScore&&tfOk&&xauOk&&closed.length>=25){
+  const lastClosed=closed[closed.length-1];
+  if(!state.history.some(h=>h.barTime===lastClosed.t)){
+   const dir=(diff>0&&e9>=e21)?'BUY':(diff<0&&e9<=e21)?'SELL':null;
+   if(dir){isLocking=true;const sl=dir==='BUY'?last-slDist:last+slDist;const tp1=dir==='BUY'?last+slDist*1.2:last-slDist*1.2;const tp2=dir==='BUY'?last+slDist*2:last-slDist*2;const tp3=dir==='BUY'?last+slDist*3:last-slDist*3;state.locked={dir,entry:last,sl,tp1,tp2,tp3,slDist,score,until:now+5*60*1000};state.history.unshift({id:Date.now(),barTime:lastClosed.t,time:new Date().toLocaleTimeString(),dir,entry:last,slDist,status:'PENDING',session:sess.name});state.history=state.history.slice(0,50);playSignalAlert(dir,score);setTimeout(()=>{isLocking=false},500);}
+  }
+ }else if(lossLocked)reason='Daily loss cap hit';else if(newsNow)reason='News Time - Paused';else if(h7.openBlock)reason='Session Open 30 Min - RUKO';else if(todayCount>=5)reason='Aaj 5 Signal ho gaye - Bas';else if(!tfOk)reason=`TF Mismatch - WAIT`;else if(!xauOk)reason=`XAU Mismatch - WAIT | XAU ${xauDir} vs PAXG ${candidateDir}`;else if(score<minScore)reason=`Score ${score}% < ${minScore}% - WAIT | 6-Filter ${six.pass}/6 | ${sess.label}`;
+ const sigBox=document.getElementById('sigBox');const pDir=candidateDir;const pSl=pDir==='BUY'?last-slDist:last+slDist;const pTp1=pDir==='BUY'?last+slDist*1.2:last-slDist*1.2;const pTp2=pDir==='BUY'?last+slDist*2:last-slDist*2;const pTp3=pDir==='BUY'?last+slDist*3:last-slDist*3;
+ updatePL(state.locked?state.locked.slDist:slDist);
+ if(state.locked){const l=state.locked;const lockedSure=l.score>=80;sigBox.className='sig '+(l.dir==='BUY'?'buy':'sell');sigBox.innerText=`🔒 LOCKED ${l.dir} (${l.score}%) ${lockedSure?'🔥':''}`;document.getElementById('lockLeft').innerText=Math.max(0,Math.ceil((l.until-now)/1000))+'s';document.getElementById('entryVal').innerText=l.entry.toFixed(2);document.getElementById('slVal').innerText=l.sl.toFixed(2);document.getElementById('tpVal').innerText=`${l.tp1.toFixed(1)}/${l.tp2.toFixed(1)}/${l.tp3.toFixed(1)}`;const gap=Math.abs(last-l.entry);document.getElementById('gapWarn').style.display=gap>2.5?'block':'none';reason=`Locked | Gap ${gap.toFixed(2)}$`;document.getElementById('tpPrevText').innerHTML=`<b style="color:#00e676">FINAL - ${l.dir}</b> | Entry: ${l.entry.toFixed(2)} | SL: ${l.sl.toFixed(2)} | <b style="color:#ffd700">TP1: ${l.tp1.toFixed(2)} | TP2: ${l.tp2.toFixed(2)} | TP3: ${l.tp3.toFixed(2)}</b>`}
+ else{sigBox.className='sig wait';sigBox.innerText='WAIT - ANALYSING...';document.getElementById('lockLeft').innerText='--';document.getElementById('entryVal').innerText=last.toFixed(2)+' (Preview)';document.getElementById('slVal').innerText=pSl.toFixed(2);document.getElementById('tpVal').innerText=`${pTp1.toFixed(1)}/${pTp2.toFixed(1)}/${pTp3.toFixed(1)}`;document.getElementById('gapWarn').style.display='none';document.getElementById('tpPrevText').innerHTML=`<b>${pDir} - Preview</b> | Entry: ${last.toFixed(2)} | SL: ${pSl.toFixed(2)} | TP1: ${pTp1.toFixed(2)} | TP2: ${pTp2.toFixed(2)} | TP3: ${pTp3.toFixed(2)}`}
+ if(mt5P&&state.locked){const useDir=state.locked.dir;const useSlDist=state.locked.slDist;const mEntry=mt5P;const mSl=useDir==='BUY'?mEntry-useSlDist:mEntry+useSlDist;const mTp1=useDir==='BUY'?mEntry+useSlDist*1.2:mEntry-useSlDist*1.2;const mTp2=useDir==='BUY'?mEntry+useSlDist*2:mEntry-useSlDist*2;const mTp3=useDir==='BUY'?mEntry+useSlDist*3:mEntry-useSlDist*3;lastMT5Levels={dir:useDir,entry:mEntry,sl:mSl,tp1:mTp1,tp2:mTp2,tp3:mTp3};const buyColor=useDir==='BUY'?'c-buy':'c-sl';document.getElementById('mt5FinalText').innerHTML=`<span class="${buyColor}">${useDir} @ ${mEntry.toFixed(2)}</span> | <span class="c-sl">SL: ${mSl.toFixed(2)}</span> | <span class="c-tp">TP1: ${mTp1.toFixed(2)} | TP2: ${mTp2.toFixed(2)} | TP3: ${mTp3.toFixed(2)}</span><br><span style="font-size:11px;color:#ccc">🔒 LOCKED - Trade ke liye Ready</span>`;}
+ document.getElementById('reasonBox').innerText='Reason: '+reason;document.getElementById('scoreVal').innerText=score+' (Rule)';
+ document.getElementById('indLine').innerText=`EMA 9/21: ${e9.toFixed(1)}/${e21.toFixed(1)} | RSI: ${rsi} | ATR: ${atr.toFixed(2)} (x${atrMult}) | S/R: ${s1.toFixed(1)}/${r1.toFixed(1)} | VWAP: ${six.vwap.toFixed(1)} | Fib: ${six.fib79.toFixed(1)}-${six.fib618.toFixed(1)} | 1H: ${b1h.dir} 30M: ${b30.dir} 15M: ${b15.dir} | XAU: ${xauDir}`;
+ document.getElementById('smcLine').innerText=`SMC: ${last>r1?'BOS UP':last<s1?'BOS DOWN':'Range'} | Adaptive SL: ${slDist.toFixed(1)}$ | 6-Filter: ${six.pass}/6 | ${sess.label} | TF: 5M+15M+30M+1H | XAU: ${xauDir} | Acc: ${state.acc}`;saveState();
 }
-fetchAll(); setInterval(fetchAll,30000);
+function syncLock(){if(!state.locked||!state.livePrice)return;const last=state.livePrice+state.adjust;const d=state.locked.slDist;state.locked.entry=last;state.locked.sl=state.locked.dir==='BUY'?last-d:last+d;state.locked.tp1=state.locked.dir==='BUY'?last+d*1.2:last-d*1.2;state.locked.tp2=state.locked.dir==='BUY'?last+d*2:last-d*2;state.locked.tp3=state.locked.dir==='BUY'?last+d*3:last-d*3;saveState();calc();showToast('Lock synced','ok')}
+function markResultById(id,res){const p=state.history.find(x=>x.id===id);if(!p)return;if(p.status!=='PENDING')return showToast('Ye Trade pehle se Marked hai','err');p.status=res;saveState();calc();showToast('Marked '+res+' - '+p.dir,'ok')}
+function deleteTrade(id){state.history=state.history.filter(x=>x.id!==id);saveState();calc();showToast('Deleted','info')}
+function parseCsvLine(line){const out=[];let cur='',inQ=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ;}else if(ch===','&&!inQ){out.push(cur);cur='';}else cur+=ch;}out.push(cur);return out;}
+function renderHist(){let prof=0,loss=0,win=0,totalDone=0,pending=0;const mult=getPLMultiplier();for(const x of state.history){const d=x.slDist||8;if(x.status==='TP1'){prof+=d*1.2*state.lot*mult;win++;totalDone++}else if(x.status==='TP2'){prof+=d*2*state.lot*mult;win++;totalDone++}else if(x.status==='TP3'){prof+=d*3*state.lot*mult;win++;totalDone++}else if(x.status==='SL'){loss+=d*state.lot*mult;totalDone++}else if(x.status==='PENDING'){pending++}}const net=prof-loss;const unit=state.acc==='CENT'?'¢':'$';document.getElementById('statLine').innerText=`Signals: ${state.history.length} | Est P/L: ${unit}${net.toFixed(1)}`;document.getElementById('histBox').innerHTML=state.history.length?state.history.slice(0,20).map(x=>`<div class="histRow"><span>${x.time} ${x.dir} @ ${x.entry.toFixed(2)} -> <b>${x.status}</b> ${x.session||''}</span><span>${x.status==='PENDING'?`<button onclick="markResultById(${x.id},'TP1')">TP1</button><button onclick="markResultById(${x.id},'TP2')">TP2</button><button onclick="markResultById(${x.id},'TP3')">TP3</button><button class="sec" onclick="markResultById(${x.id},'SL')">SL</button>`:''}<button class="sec" onclick="deleteTrade(${x.id})">✕</button></span></div>`).join(''):'No records yet.';document.getElementById('wrTotal').innerText=totalDone;document.getElementById('wrWin').innerText=win;document.getElementById('wrPct').innerText=totalDone?Math.round(win/totalDone*100)+'%':'0%';document.getElementById('wrDetail').innerText=`Loss: ${totalDone-win} | Pending: ${pending}`;let report=`📅 Aaj: Total ${totalDone} Done, ${win} Win, ${totalDone-win} Loss, Win Rate ${totalDone?Math.round(win/totalDone*100):0}% | Net P/L ${unit}${net.toFixed(1)}<br>`;if(totalDone===0)report+=`Smart Memory: Abhi koi trade mark nahi hua.`;else if(win/totalDone>=0.6)report+=`Note: Record achha hai, risk discipline banaye rakhein.`;else if((totalDone-win)>win)report+=`Note: SL zyada hain, STRICT mode aur kam lot sochein.`;else report+=`Note: Balanced record, TP1 discipline rakhein.`;document.getElementById('aiReport').innerHTML=report;return {net}}
+function copyCard(){const txt=`PROFIT HUNTER SMART V2.1 - RK SALVI\n`+(state.locked?`${state.locked.dir} @ ${state.locked.entry.toFixed(2)} SL ${state.locked.sl.toFixed(2)} TP1 ${state.locked.tp1.toFixed(2)} TP2 ${state.locked.tp2.toFixed(2)} TP3 ${state.locked.tp3.toFixed(2)}`:'WAIT');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>showToast('Copied','ok'))}}
+function sendWhatsApp(){const msg=state.locked?`PROFIT HUNTER SMART V2.1 ${state.locked.dir} @ ${state.locked.entry.toFixed(2)} SL ${state.locked.sl.toFixed(2)} TP1 ${state.locked.tp1.toFixed(2)} - RK SALVI`:`PROFIT HUNTER SMART V2.1 - WAIT - ${document.getElementById('price').innerText}`;window.open(`https://wa.me/${state.wa}?text=${encodeURIComponent(msg)}`,'_blank')}
+function exportJson(){dl('profit-hunter-v21.json',JSON.stringify(state,null,2),'application/json');showToast('JSON exported','ok')}
+function exportCsv(){const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=['time,dir,entry,slDist,status,session',...state.history.map(x=>[x.time,x.dir,x.entry,x.slDist,x.status,x.session||''].map(esc).join(','))];dl('profit-hunter-v21.csv',rows.join('\n'),'text/csv');showToast('CSV exported','ok')}
+function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function importFile(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const txt=String(r.result||'').trim();if(f.name.endsWith('.json')){const d=JSON.parse(txt);if(!d||!Array.isArray(d.history))throw new Error('Invalid');state.history=d.history;if(typeof d.adjust==='number')state.adjust=d.adjust}else{const lines=txt.split(/\r?\n/).filter(Boolean);state.history=lines.slice(1).map((line,i)=>{const clean=parseCsvLine(line);const [time,dir,entry,slDist,status,session]=clean;return {id:Date.now()+i,barTime:0,time,dir,entry:+entry||0,slDist:+slDist||8,status:status||'PENDING',session:session||''}})}saveState();syncInputs();calc();showToast('Restored','ok')}catch(e){showToast('Invalid backup file','err')}};r.readAsText(f);ev.target.value=''}
+function resetAll(){localStorage.removeItem(STORAGE_KEY);state=structuredClone(defaultState);syncInputs();calc();showToast('Reset done','info')}
+syncInputs();loadTV();fetchCandles();fetchLivePrice();fetchXAU();setInterval(fetchLivePrice,1000);setInterval(fetchCandles,10000);setInterval(fetchXAU,15000);setInterval(calc,1000);
 </script></body></html>
